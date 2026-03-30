@@ -2,3 +2,4 @@ assets/*.txt
 database/
 src/__pycache__
 configs/__pycache__
+__pycache__
