@@ -4,6 +4,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from configs.config import *
 
 load_dotenv()
+from src.api_keys import * 
 
 
 os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
