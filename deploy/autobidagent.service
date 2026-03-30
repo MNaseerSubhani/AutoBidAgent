@@ -5,8 +5,15 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+User=tic
+Group=tic
 WorkingDirectory=/home/tic/Desktop/github/AutoBidAgent
-ExecStart=/usr/bin/python3 /home/tic/Desktop/github/AutoBidAgent/app.py
+Environment=CONDA_NO_PLUGINS=true
+Environment=PIP_DISABLE_PIP_VERSION_CHECK=1
+Environment=PIP_NO_INPUT=1
+TimeoutStartSec=900
+ExecStartPre=/home/tic/miniconda3/bin/conda run --no-capture-output -n autobid python3.10 -m pip install -r /home/tic/Desktop/github/AutoBidAgent/requirements.txt
+ExecStart=/home/tic/miniconda3/bin/conda run --no-capture-output -n autobid python3.10 /home/tic/Desktop/github/AutoBidAgent/app.py
 Restart=always
 RestartSec=10
 Environment=PYTHONUNBUFFERED=1
