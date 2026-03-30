@@ -12,7 +12,7 @@ load_dotenv()
 
 # `langchain_google_genai` reads `GOOGLE_API_KEY` from env.
 google_api_key =  os.environ.get("GEMINI_KEY")
-if not google_api_key or "PASTE_" in str(google_api_key):
+if not google_api_key :
     raise RuntimeError(
         "Missing Google API key. Set `GEMINI_KEY` (recommended) or `GOOGLE_API_KEY` in your .env."
     )
