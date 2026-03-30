@@ -7,10 +7,17 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 # from PyPDF2 import PdfReader
 
-# Load your API Key
+# Load environment variables from `.env` (if present).
 load_dotenv()
-# Ensure you have GOOGLE_API_KEY in your .env file
-os.environ["GOOGLE_API_KEY"] = "AIzaSyD055PyOjKcBQxLaKFLUTvLeOB0qNEph1g"
+
+# `langchain_google_genai` reads `GOOGLE_API_KEY` from env.
+# Public users should set `GEMINI_KEY` in `.env` (see README); we map it here.
+google_api_key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_KEY")
+if not google_api_key or "PASTE_" in str(google_api_key):
+    raise RuntimeError(
+        "Missing Google API key. Set `GEMINI_KEY` (recommended) or `GOOGLE_API_KEY` in your .env."
+    )
+os.environ["GOOGLE_API_KEY"] = google_api_key
 
 # 2. Load text file of projects
 with open("assets/context.txt", "r", encoding="utf-8") as f:

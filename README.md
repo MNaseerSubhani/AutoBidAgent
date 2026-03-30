@@ -9,7 +9,7 @@ Python agent that searches [Freelancer.com](https://www.freelancer.com) for fixe
 1. **Search** — Uses the Freelancer API with filters (currency, country, project age, bid count, etc.; see `configs/config.py`).
 2. **Deduplicate** — Skips projects already stored in SQLite (`database/freelancer_projects.db`).
 3. **Enrich** — Loads full project description via the API.
-4. **RAG** — Embeds the job text and retrieves similar chunks from `assets/completed_projects.txt` (FAISS + Gemini embeddings).
+4. **RAG** — Embeds the job text and retrieves similar chunks from `assets/context.txt` (FAISS + Gemini embeddings).
 5. **Decide** — Gemini returns YES/NO and a 0–100 score; if below `MIN_SCORE`, the project is skipped.
 6. **Notify** — Sends an HTML message to Telegram with score, suggested bid amount, and proposal draft.
 7. **Optional auto-bid** — If `AUTO_BID` is true, calls the Freelancer API to place a bid (use with care).
@@ -30,8 +30,7 @@ A **heartbeat** file (`database/heartbeat.txt`) and a background **Telegram bot*
 
 You also need the project assets:
 
-- `assets/completed_projects.txt` — Your portfolio / past work text used for retrieval (required at import time for `src/rag.py`).
-- Optional: `assets/NaseerCV.pdf` is not used by default (PDF loading is commented out in `src/rag.py`).
+- `assets/context.txt` — Your portfolio / past work text used for retrieval (required at import time for `src/rag.py`).
 
 ---
 
@@ -93,7 +92,7 @@ You will pass this as `FREELANCER_TOKEN` (see Step 6). The app uses it in `src/f
 1. Open [Google AI Studio](https://aistudio.google.com/) (or your Google Cloud / Gemini setup).
 2. Create an API key with access to the models your code expects.
 
-The code sets `GOOGLE_API_KEY` from `GEMINI_KEY` in `configs/config.py` / environment (`src/brain.py`, `src/rag.py`).
+The code reads `GEMINI_KEY` / `GOOGLE_API_KEY` from your `.env` (and sets `GOOGLE_API_KEY` for the Google LangChain SDK in `src/brain.py` and `src/rag.py`).
 
 **Model names in this repo** (if Google deprecates or renames them, update in code):
 
@@ -106,12 +105,13 @@ The code sets `GOOGLE_API_KEY` from `GEMINI_KEY` in `configs/config.py` / enviro
 
 **Do not commit real secrets.** Defaults in `configs/config.py` are placeholders; override everything in production.
 
-Create a `.env` file in the project root (optional but recommended). The project uses `python-dotenv` in `src/rag.py`; you can also export variables in the shell before `python app.py`.
+Create a `.env` file in the project root (optional but recommended). The project uses `python-dotenv` via `configs/api_keys.py` (so tokens work when you run `python app.py`).
 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `FREELANCER_TOKEN` | Yes | Freelancer OAuth token for the API |
 | `GEMINI_KEY` | Yes | Google Gemini / Google AI API key |
+| `GOOGLE_API_KEY` | No (alias) | Optional override. If set, it takes precedence over `GEMINI_KEY`. |
 | `TELEGRAM_TOKEN` | Yes for Telegram | Bot token from [@BotFather](https://t.me/BotFather) |
 | `TELEGRAM_CHAT_ID` | Yes for notifications | Numeric chat ID (user or group) for `sendMessage` |
 | `TELEGRAM_PROXY` | No | Route Telegram traffic via proxy/VPN (e.g. `http://host:port` or `https://host:port`). |
@@ -150,7 +150,7 @@ Edit these **before** running if defaults do not match your needs:
 | `LIMIT` | Max projects returned per search (overridable at runtime via Telegram) |
 | `PROJECT_AGE` | Only consider jobs submitted within this many **hours** |
 | `MAX_BID_ON_PROJECT` | Skip jobs that already have more than this many bids |
-| `ALLOWED_CURR` / `EXCLUDE_CONT` / `ALLOWED_CONT` | Currency and client country filters |
+| `ALLOWED_CURR` / `ALLOWED_CONT` | Currency and allowed client country filters |
 | `MIN_SCORE` | Minimum AI score (0–100) to consider bidding |
 | `AUTO_BID` | `False` recommended: if `True`, the agent **places real bids** automatically |
 | `SEARCH_INTERVAL` | Printed at startup; **note:** the periodic scheduler loop in `app.py` is **commented out** (see below) |
@@ -207,7 +207,7 @@ AutoBidAgent/
 │   ├── config.py          # Defaults + env reads
 │   └── runtime_overrides.json   # Created when you /set via Telegram
 ├── assets/
-│   └── completed_projects.txt   # RAG source text
+│   └── context.txt               # RAG source text
 ├── database/
 │   ├── freelancer_projects.db   # SQLite (created on first run)
 │   └── heartbeat.txt            # Last alive timestamp
@@ -233,14 +233,14 @@ AutoBidAgent/
 | Telegram send fails | `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` correct; bot not blocked; group bot privacy settings if in a group |
 | No projects | Relax `MIN_PRICE`, `PROJECT_AGE`, country filters, or `SEARCH_QUERY`; check Freelancer API quotas |
 | Gemini errors | API key billing/quotas; model names still valid in your region |
-| RAG fails on startup | Ensure `assets/completed_projects.txt` exists and is readable |
+| RAG fails on startup | Ensure `assets/context.txt` exists and is readable |
 | First run is slow | FAISS index is built at import time in `src/rag.py` (normal) |
 
 ---
 
 ## Security checklist
-
 - Rotate any keys that were ever committed or shared.
+- Keep secrets out of the repo (use `.env` and never hard-code tokens).
 - Keep `AUTO_BID` off until you trust scoring and proposals.
 - Restrict who can talk to your Telegram bot (`TELEGRAM_CHAT_ID`).
 

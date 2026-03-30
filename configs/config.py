@@ -8,8 +8,6 @@ ALLOWED_CURR = {'USD', 'EUR', 'AUD', 'GBP', 'CAD'}
 
 
 
-
-
 AUTO_BID = False  # keep False for safety
 
 MIN_SCORE = 75

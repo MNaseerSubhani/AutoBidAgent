@@ -1,4 +1,6 @@
 assets/*.txt
+/.env
+/.env.*
 database/
 src/__pycache__
 configs/__pycache__
