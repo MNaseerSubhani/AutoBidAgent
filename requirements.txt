@@ -1,0 +1,11 @@
+schedule
+freelancersdk
+langchain
+openai
+Faiss-cpu
+python-dotenv
+requests
+pypdf2
+faiss-cpu
+langchain-community
+langchain-google-genai

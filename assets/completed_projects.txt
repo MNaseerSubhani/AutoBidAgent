@@ -1,0 +1,164 @@
+Muhammad Naseer Subhani
++ Pakistan
+# im.naseerr@gmail.com
+ +92-334-9796-488
+ mnaseer.com
+ð mnaseer
+§ mnaseer
+Hi!
+An engineer with expertise in deep learning, embedded systems, and industrial AI solutions. I specialize in developing
+scalable, efficient solutions for bridging the gap between cutting edge AI and real world challenges, My work strives to
+enhance productivity, sustainability, and progress globally.
+Experience
+Olektra AI | Project Manager
+• Developing AI-based inspection systems for manufacturing environments, includ-
+ing defect detection, quality control, and process monitoring.
+• Analyze industrial workflows to identify core problems and propose efficient, au-
+tomated solutions.
+• Work directly with engineering and production teams to integrate AI models into
+real-world industrial systems.
+• Build, test, and deploy machine learning, computer vision, and automation solu-
+tions tailored to industry needs.
+• Ensure all solutions meet industry standards, production requirements, and per-
+formance targetsFull Time | Pakistan
+Aug 2019 – Present
+Apex Treasure Sdn Bhd | Computer Vision Engineer
+• Working on classification, object detection and segmentation models, with a strong
+focus on optimizing performance for embedded systems and low-power hardwares.
+• Implementing AI-driven solutions for industrial projects, addressing complex op-
+erational challenges and delivering computer vision systems to enhance perfor-
+mance and efficiency.
+• Gaining experience in integrating computer vision solutions into embedded plat-
+forms, ensuring seamless compatibility and functionality with existing hardware
+and software.Remote | Pakistan
+Jan 2023 – April 2025
+Nommas | Software Engineer
+• Worked on vision based AI inspection system for manufacturing industry.
+• Worked in C/C++, Python, JavaScript programming, including software design,
+optimization and debugging for making better products.
+• Design accurate and scalable prediction algorithms.
+• Collaboration with mechanical engineering team to bring prototypes to produc-
+tion.
+• Worked in different lightweight devices such as Nvidia Jetson Xavier NX, Jetson
+TX2 , and Industrial Jetson Xavier AGX.
+• Deployment of the system for different companies i.e Savola Group, SaudiCan,
+Nepco and Aquat food industries.
+Nommas | Deep Learning Engineer
+• Training, Testing and deployment of deep learning models, such as semantic seg-
+mentation, object detection and anomaly detection.
+• Worked on different Python framework as PyTorch, Tensorflow, Keras, and OpenCV.
+• Deployments of different algorithms from research to production.Jeddah | KSA
+Sep 2021 – May 2022
+Information Technology University | Research Associate
+John Doe - Page 1 of 3
+Jeddah | KSA
+Aug 2020 – Sep 2021
+Lahore | Pakistan• Worked in computer vision tasks in semantic segmentation.
+• Deploy Apollo.auto on Nvidia Jetson TX2 (an android for self-driving vehicles).
+• Worked in domain adaptation problem. Acceptance of paper "Learning from Scale-
+Invariant Examples for Domain Adaptation in Semantic Segmentation" in ECCV2020
+.
+Jan 2018 – Nov 2019
+Education
+MS
+BS
+Information Technology University | Electrical Engineering
+• Major in Deep learning and Embedded System.
+• Thesis: Learning from Self-Generated Scale-Invariant Examples for Do-
+main Adaptation in Semantic Segmentation
+University of Lahore | Electrical Engineering
+• Major in Communication and Embedded System.
+Sep 2016 – April 2018
+Sep 2012 – May 2016
+Publications
+Learning from Scale-Invariant Examples for Domain Adaptation in Semantic Seg-
+mentation
+M.Naseer Subhani, Mohsen Ali
+Paper 2 | Code 2
+ReSAM: Refine, Requery, and Reinforce: Self-Prompting Point-Supervised Segmen-
+tation for Remote Sensing Images
+M.Naseer Subhani
+Paper 2 | Code 2
+ECCV 2020
+CVPR 2026
+Projects
+Defects detection and rejection system for CAN Manufacturing
+• An advanced inspection system designed to identify small and unusual defects in
+canned products.
+• Tools Used: Python, C++, Tensorflow, Pytorch, Nvidia Jetson NX, ActuatorsLink 2
+Hazard detection system for airport X-ray security
+• Hazard detection system for airport X-ray security ensures high accuracy in iden-
+tifying a wide range of hazardous objects.
+• Tools Used: Python, C++, Tensorflow, PytorchLink 2
+Fire Detection and Calling system
+• Fire detection system for restaurants utilizes RTSP protocol to stream feeds from
+multiple CCTV cameras.
+• Tools Used: Python, C++, Tensorflow, Pytorch, RTSPLink 2
+Please find more details here 2
+John Doe - Page 2 of 3Skills
+Languages: Python, C++, Dart, C#, SQL, JavaScript, Shell, Java
+Technologies: Computer vision, Software design and development, Android and IOS Development, kafka, Docker,
+CI/CD Pipelines, streamlit, Gradio, ROS2, PX4 Simulation
+Soft Skills: Communication, Creativity, Time Management, Efficient debugging of deep learning pipelines, Collabora-
+tion with cross-functional teams
+Honors
+Awarded $10,000 in Azure credits by Microsoft.
+Silver Medal in Micro controller programming in 2016 UCP Olympic
+1st position in Micro controller programming in 2016 UOL ECL
+Gold Medal in Micro controller programming in 2015 UCP Olympic.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PROJECTS DONE ON FREELANCER.COM
+Label Commercial Electrical Panel Images for YOLO 
+
+Modification of Python code for geographic profiling model calibration with new distance decay functions • €450 EUR
+
+RVC Notebook Fix for Voice Cloning • $70 USD
+
+License Plate Detection for Traffic Monitoring • $1,000 USD
+
+Debug & Validate AI Research Code (archived) • £300 GBP
+
+Video & Image Compression Using VQ & Deep Learning (archived) • $45 USD
+
+Python-Based CNN Pattern Recognition System • $100 USD
+
+
+Deep Learning & PCA Assistance Needed • $120 AUD
+
+Convert Huggingface model to ONNX for usage in Qt / C++ • $500 USD
+
+reverse prediction in python • $550 USD
+
+deep learning model for deepfake detection • $600 USD
+
+MRI reconstrutions • $1,175 USD
+
+need flutter and TfLite expert • $2,495 USD
+
+Improve our existing background removal tool, based on RemBG • $900 USD
+
+Convert a YOLOR (.pt) model to TFlite format for use in Android App • $600 USD
+
+
+Build Facial Liveness CNN model • $350 USD
+
+Computer Vision & Machine Learning • $625 USD
+
+Algorithmic runtime complexity improvement by the recurrent neural network. • $140 USD
+
+Python Image Segmentation Job Request (archived) • $200 USD
+
