@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta http-equiv="refresh" content="10"/>
+    <title>AutoBidAgent Dashboard</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 0; padding: 24px; line-height: 1.35; }
+      .wrap { max-width: 980px; margin: 0 auto; }
+      .header { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+      h1 { font-size: 20px; margin: 0; }
+      .sub { color: #888; }
+      .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; margin-top: 16px; }
+      .card { background: rgba(127,127,127,0.08); border: 1px solid rgba(127,127,127,0.20); border-radius: 14px; padding: 14px; }
+      .c3 { grid-column: span 3; }
+      .c4 { grid-column: span 4; }
+      .c6 { grid-column: span 6; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .muted { color: #777; }
+      .tbl { width: 100%; border-collapse: collapse; }
+      .tbl td { padding: 8px 6px; border-bottom: 1px solid rgba(127,127,127,0.20); }
+      .footer { margin-top: 18px; color: #888; font-size: 12px; }
+      @media (max-width: 900px) { .c3,.c4,.c6 { grid-column: span 12; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <h1>AutoBidAgent Dashboard</h1>
+        <div class="sub">Generated: 2026-03-30T18:29:01+00:00 • Last project seen: 2026-03-30 17:53:48</div>
+      </div>
+
+      <div class="grid">
+        <div class="card c3">
+          <div class="muted">Total projects stored</div>
+          <div style="font-size:22px; font-weight:700;">5</div>
+        </div>
+        <div class="card c3">
+          <div class="muted">Bid submit % (attempted/total)</div>
+          <div style="font-size:22px; font-weight:700;">20.0%</div>
+          <div class="muted">1 projects attempted</div>
+        </div>
+        <div class="card c3">
+          <div class="muted">Success % (successful/total)</div>
+          <div style="font-size:22px; font-weight:700;">0.0%</div>
+          <div class="muted">0 projects succeeded</div>
+        </div>
+        <div class="card c3">
+          <div class="muted">Bid failures (events)</div>
+          <div style="font-size:22px; font-weight:700;">2</div>
+        </div>
+
+        <div class="card c6">
+          <div style="font-weight:700;">Retries queue</div>
+          <div class="muted" style="margin-top:6px;">
+            Pending: <b>1</b> • With last error: <b>1</b>
+          </div>
+          <div class="muted" style="margin-top:10px;">
+            Last attempt: 2026-03-30T18:28:44+00:00<br/>
+            Last success: 
+          </div>
+        </div>
+
+        <div class="card c6">
+          <div style="font-weight:700;">Top countries (by submitted bids)</div>
+          <table class='tbl'><tr><td>US</td><td class='num'>1</td></tr></table>
+        </div>
+
+        <div class="card c6">
+          <div style="font-weight:700;">Top countries (by successful bids)</div>
+          <div class='muted'>No data yet.</div>
+        </div>
+
+        <div class="card c6">
+          <div style="font-weight:700;">What to expect</div>
+          <div class="muted" style="margin-top:6px;">
+            This agent runs continuously on your PC. It records bid attempts and results locally in SQLite, so if internet goes down it will retry when available.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        AutoBidAgent runs your local loop.
+      </div>
+    </div>
+  </body>
+</html>

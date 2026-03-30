@@ -9,7 +9,13 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from configs.api_keys import *
 
-GEMINI_KEY = "AIzaSyD055PyOjKcBQxLaKFLUTvLeOB0qNEph1g"
+load_dotenv()
+
+GEMINI_KEY = os.environ.get("GOOGLE_API_KEY") or GEMINI_KEY
+if not GEMINI_KEY or GEMINI_KEY.startswith("YOUR_"):
+    raise RuntimeError(
+        "Missing GOOGLE_API_KEY. Set it via environment variables or a .env file."
+    )
 
 # Force them into the system environment so other modules can see them
 os.environ["GOOGLE_API_KEY"] = GEMINI_KEY

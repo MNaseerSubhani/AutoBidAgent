@@ -179,56 +179,7 @@ Expected behavior:
 
 ---
 
-## Run on boot (systemd, recommended)
 
-This repo includes a unit file at `deploy/autobidagent.service`. Use it to start the agent automatically on every system boot.
-
-### 1) Create a secrets file for systemd
-
-Create `deploy/.env` (this file is loaded by the service via `EnvironmentFile=`):
-
-```bash
-cd /home/tic/Desktop/github/AutoBidAgent
-${EDITOR:-nano} deploy/.env
-```
-
-Minimum keys to set in `deploy/.env`:
-
-- `FREELANCER_TOKEN=...`
-- `GOOGLE_API_KEY=...`
-
-### 2) Install the service
-
-```bash
-sudo cp deploy/autobidagent.service /etc/systemd/system/autobidagent.service
-sudo systemctl daemon-reload
-```
-
-If your repo path is different, edit the installed unit:
-
-```bash
-sudo systemctl edit --full autobidagent.service
-```
-
-### 3) Enable and start (starts now + on boot)
-
-```bash
-sudo systemctl enable --now autobidagent.service
-```
-
-### 4) Day-to-day commands (precise)
-
-```bash
-sudo systemctl status autobidagent.service
-sudo systemctl restart autobidagent.service
-sudo systemctl stop autobidagent.service
-
-# live logs
-journalctl -u autobidagent.service -f
-
-# last 200 lines
-journalctl -u autobidagent.service -n 200 --no-pager
-```
 
 ### 5) Dashboard location
 
