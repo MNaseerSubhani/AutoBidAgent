@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from configs.config import *
 
-load_dotenv()
 from src.api_keys import * 
 
 

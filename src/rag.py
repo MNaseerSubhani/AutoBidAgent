@@ -7,8 +7,8 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 # from PyPDF2 import PdfReader
 
-# Load environment variables from `.env` (if present).
-load_dotenv()
+
+from src.api_keys import * 
 
 
 os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
