@@ -45,15 +45,14 @@ def run():
 
         decision, score = analysze_project(p, context)
 
-        
+        print(score, p["title"])
 
         if not decision or score < min_score:
             continue
 
         amount = freelancer.generate_bid_amount(p)
         proposal = generate_proposal(p, context)
-        # print(score, p["title"])
-        # print(p["url"])
+        print(p["url"])
 
         msg = format_bid_ready_message(
             p, score=score, amount=amount, proposal=proposal, auto_bid=auto_bid
@@ -74,11 +73,12 @@ def start_scheduler(interval_minutes=30):
     start_daemon_thread(interval_sec=30.0)
     start_telegram_bot_thread()
 
+    
     print(f"Scheduler started → Running every {interval_minutes} minutes")
     print(f"   Database: {DB_PATH}")
     print("   Telegram: /config, /status, /help (bot polling)")
     print("-" * 80)
-
+    # schedule.every(15).minutes.do(run)
     run()
 
     # while True:

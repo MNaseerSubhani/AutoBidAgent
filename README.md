@@ -114,6 +114,7 @@ Create a `.env` file in the project root (optional but recommended). The project
 | `GEMINI_KEY` | Yes | Google Gemini / Google AI API key |
 | `TELEGRAM_TOKEN` | Yes for Telegram | Bot token from [@BotFather](https://t.me/BotFather) |
 | `TELEGRAM_CHAT_ID` | Yes for notifications | Numeric chat ID (user or group) for `sendMessage` |
+| `TELEGRAM_PROXY` | No | Route Telegram traffic via proxy/VPN (e.g. `http://host:port` or `https://host:port`). |
 | `HEARTBEAT_PATH` | No | Path to heartbeat file (default `database/heartbeat.txt`) |
 | `HEARTBEAT_STALE_SEC` | No | Seconds after which `/status` reports stale (default `120`) |
 
@@ -130,6 +131,8 @@ FREELANCER_TOKEN=your_freelancer_oauth_token
 GEMINI_KEY=your_google_ai_api_key
 TELEGRAM_TOKEN=123456:ABC-DEF...
 TELEGRAM_CHAT_ID=-1001234567890
+# Optional: route Telegram traffic through a proxy/VPN
+# TELEGRAM_PROXY=http://127.0.0.1:8080
 ```
 
 If you do not use a `.env` file, export the same names in your shell before running.
