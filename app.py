@@ -73,6 +73,8 @@ def start_scheduler(interval_minutes=30):
     start_daemon_thread(interval_sec=30.0)
     start_telegram_bot_thread()
 
+    print("SSSSSSSSSSSSSSS")
+
     
     print(f"Scheduler started → Running every {interval_minutes} minutes")
     print(f"   Database: {DB_PATH}")
