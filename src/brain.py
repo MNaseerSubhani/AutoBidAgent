@@ -6,8 +6,6 @@ from configs.config import *
 from src.api_keys import * 
 
 
-os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
-
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.1-flash-lite-preview",
