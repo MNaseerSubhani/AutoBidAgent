@@ -3,7 +3,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from configs.config import *
 
 # 1. Set your API Key
-os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
+# os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
 
 
 llm = ChatGoogleGenerativeAI(

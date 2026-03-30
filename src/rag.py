@@ -11,15 +11,9 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 load_dotenv()
 # Ensure you have GOOGLE_API_KEY in your .env file
 os.environ["GOOGLE_API_KEY"] = "AIzaSyD055PyOjKcBQxLaKFLUTvLeOB0qNEph1g"
-# 1. Load PDF CV
-# pdf_path = "assets/NaseerCV.pdf"
-# pdf = PdfReader(pdf_path)
-# pdf_text = ""
-# for page in pdf.pages:
-#     pdf_text += page.extract_text() + "\n"
 
 # 2. Load text file of projects
-with open("assets/completed_projects.txt", "r", encoding="utf-8") as f:
+with open("assets/context.txt", "r", encoding="utf-8") as f:
     projects_text = f.read()
 
 # 3. Combine all text sources
