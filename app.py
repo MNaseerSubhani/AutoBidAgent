@@ -1,91 +1,212 @@
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+import schedule
 
 from configs.config import *
 from src.freelancer import FreeLancer
 from src.database import *
 from src.rag import *
 from src.brain import *
-from src.telegram import send_telegram, format_bid_ready_message
-from src.telegram_bot import start_telegram_bot_thread
-from src.heartbeat import touch, start_daemon_thread
-from src.settings import get as setting
+from src.dashboard import render_dashboard_files
 
 freelancer = FreeLancer(FREELANCER_TOKEN)
 
+def _utc_iso_after(seconds_from_now: int) -> str:
+    return (datetime.now(timezone.utc) + timedelta(seconds=seconds_from_now)).isoformat(timespec="seconds")
+
+
+def _place_bid_and_record(project: dict, amount: int, proposal: str, decision: str, score: int) -> None:
+    project_id = int(project["project_id"])
+
+    record_bid_event(
+        project_id=project_id,
+        event_type="attempt",
+        amount=float(amount),
+        decision=decision,
+        score=score,
+        error=None,
+    )
+    set_bid_attempted(project_id)
+
+    resp = freelancer.place_bid(project, amount, proposal)
+    success = False
+    error = None
+
+    if isinstance(resp, dict):
+        success = bool(resp.get("success"))
+        error = resp.get("error")
+    else:
+        # Backwards compatibility in case SDK return format changes
+        success = resp is not None
+        error = None
+
+    if success:
+        record_bid_event(
+            project_id=project_id,
+            event_type="success",
+            amount=float(amount),
+            decision=decision,
+            score=score,
+            error=None,
+        )
+        set_bid_success(project_id)
+        try:
+            with open(BIDS_LOG_PATH, "a", encoding="utf-8") as f:
+                f.write(f"[{datetime.now(timezone.utc).isoformat(timespec='seconds')}] project={project_id} attempt=success amount={amount}\n")
+        except Exception:
+            pass
+    else:
+        record_bid_event(
+            project_id=project_id,
+            event_type="failure",
+            amount=float(amount),
+            decision=decision,
+            score=score,
+            error=error or "Bid failed (unknown error)",
+        )
+        queue_retry(project_id, error or "Bid failed (unknown error)", next_retry_at=_utc_iso_after(RETRY_DELAY_SEC))
+        try:
+            with open(BIDS_LOG_PATH, "a", encoding="utf-8") as f:
+                err = error or "Bid failed (unknown error)"
+                f.write(f"[{datetime.now(timezone.utc).isoformat(timespec='seconds')}] project={project_id} attempt=failure amount={amount} error={err}\n")
+        except Exception:
+            pass
+
 
 def run():
-    touch()
-    print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Fetching projects...")
-    projects = freelancer.get_project()
-    if not projects:
-        print("No projects fetched this time.")
-        return
+    print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Agent cycle started...")
+    try:
+        projects = freelancer.get_project() or []
+    except Exception as e:
+        print("Project fetch failed:", e)
+        projects = []
 
-    min_score = setting("MIN_SCORE")
-    auto_bid = setting("AUTO_BID")
-
+    # 1) Ingest + analyze newly discovered projects
     for p in projects:
         project_id = p.get("project_id")
         if not project_id:
             continue
-
         if project_exists(project_id):
             continue
 
         save_project(p)
-        detail = freelancer.get_project_by_id(project_id)
-        if not detail:
+
+        try:
+            detail = freelancer.get_project_by_id(project_id)
+        except Exception as e:
+            print("Project details fetch failed:", e)
+            detail = None
+
+        if detail:
+            desc = detail.get("description") or ""
+            update_description(project_id, desc)
+            p["description"] = desc
+        
+
+        context = retrieve_context(p.get("description") or "")
+        try:
+            decision, score = analysze_project(p, context)
+            set_project_analysis(int(project_id), decision=decision, score=int(score))
+        except Exception as e:
+            print("Analysis failed (will retry later):", e)
             continue
-        desc = detail.get("description") or ""
-        update_description(project_id, desc)
-        p["description"] = desc
 
-        context = retrieve_context(p["description"])
-
-        decision, score = analysze_project(p, context)
-
-        print(score, p["title"])
-
-        if not decision or score < min_score:
+        if not AUTO_BID:
+            continue
+        if decision != "YES" or score < MIN_SCORE:
             continue
 
-        amount = freelancer.generate_bid_amount(p)
-        proposal = generate_proposal(p, context)
-        print(p["url"])
+        try:
+            amount = freelancer.generate_bid_amount(p)
+            proposal = generate_proposal(p, context)
+            _place_bid_and_record(p, amount, proposal, decision=decision, score=int(score))
+        except Exception as e:
+            queue_retry(int(project_id), repr(e), next_retry_at=_utc_iso_after(RETRY_DELAY_SEC))
 
-        msg = format_bid_ready_message(
-            p, score=score, amount=amount, proposal=proposal, auto_bid=auto_bid
-        )
-        send_telegram(msg)
+    # 2) Retry failed bids (offline-first; resumes when network is back)
+    try:
+        retry_projects = get_retry_projects(limit=RETRY_BATCH_SIZE, max_retries=MAX_RETRIES)
+    except Exception as e:
+        print("Retry queue read failed:", e)
+        retry_projects = []
 
-        if auto_bid:
-            freelancer.place_bid(p, amount, proposal)
+    for rp in retry_projects:
+        project = rp["project"]
+        decision = rp["decision"] or "NO"
+        score = int(rp.get("score") or 0)
+        if decision != "YES" or score < MIN_SCORE:
+            continue
 
-        touch()
+        try:
+            context = retrieve_context(rp.get("description") or project.get("description") or "")
+            amount = freelancer.generate_bid_amount(project)
+            proposal = generate_proposal(project, context)
+            _place_bid_and_record(project, amount, proposal, decision=decision, score=score)
+        except Exception as e:
+            queue_retry(int(rp.get("project_id")), repr(e), next_retry_at=_utc_iso_after(RETRY_DELAY_SEC))
 
+    # 2.5) Analyze pending projects (processed=0) so analysis/proposal failures recover too
+    try:
+        unprocessed = get_unprocessed_projects(limit=RETRY_BATCH_SIZE)
+    except Exception as e:
+        print("Unprocessed read failed:", e)
+        unprocessed = []
+
+    for up in unprocessed:
+        project_id = up.get("id")
+        if not project_id:
+            continue
+
+        proj = up.get("data") or {}
+        proj["project_id"] = int(project_id)
+        proj["title"] = up.get("title") or proj.get("title") or ""
+        proj["description"] = up.get("description") or proj.get("description") or ""
+
+        try:
+            context = retrieve_context(proj.get("description") or "")
+            decision, score = analysze_project(proj, context)
+            set_project_analysis(int(project_id), decision=decision, score=int(score))
+        except Exception as e:
+            print("Pending analysis failed (will retry later):", e)
+            continue
+
+        if not AUTO_BID:
+            continue
+        if decision != "YES" or int(score) < MIN_SCORE:
+            continue
+
+        try:
+            amount = freelancer.generate_bid_amount(proj)
+            proposal = generate_proposal(proj, context)
+            _place_bid_and_record(proj, amount, proposal, decision=decision, score=int(score))
+        except Exception as e:
+            queue_retry(int(project_id), repr(e), next_retry_at=_utc_iso_after(RETRY_DELAY_SEC))
+        
+    # 3) Update dashboard files from DB
+    try:
+        render_dashboard_files()
+    except Exception as e:
+        print("Dashboard render failed:", e)
+
+     
 
 # ====================== Scheduler ======================
 def start_scheduler(interval_minutes=30):
     init_db()
 
-    touch()
-    start_daemon_thread(interval_sec=30.0)
-    start_telegram_bot_thread()
+    schedule.every(interval_minutes).minutes.do(run)
+  
+    print(f"Freelancer Auto-Bidder Dashboard Mode Started")
+    print(f"   Checking database every {interval_minutes} minutes")
+    print(f"   Auto Bid: {AUTO_BID} | Min Score: {MIN_SCORE}")
+    print(f"   Results available in: {DASHBOARD_HTML_PATH} + {DASHBOARD_TXT_PATH}")
+    print("-" * 85)
 
-
-
-    
-    print(f"Scheduler started → Running every {interval_minutes} minutes")
-    print(f"   Database: {DB_PATH}")
-    print("   Telegram: /config, /status, /help (bot polling)")
-    print("-" * 80)
-    # schedule.every(15).minutes.do(run)
     run()
 
-    # while True:
-    #     schedule.run_pending()
-    #     time.sleep(30)
+    while True:
+        schedule.run_pending()
+        time.sleep(30)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,32 @@
 # AutoBidAgent
 
-Python agent that searches [Freelancer.com](https://www.freelancer.com) for fixed-price projects matching your filters, scores each new project with **Google Gemini** against your portfolio text (RAG), optionally drafts a proposal, notifies you on **Telegram**, and can optionally place bids automatically.
+Python agent that searches [Freelancer.com](https://www.freelancer.com) for fixed-price projects matching your filters, scores each new project with **Google Gemini** against your portfolio text (RAG), optionally drafts a proposal, and can optionally place bids automatically. It also writes a local HTML/TXT dashboard.
+
+---
+
+## Quickstart (run locally)
+
+```bash
+git clone <your-repo-url>
+cd AutoBidAgent
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# required: your RAG/portfolio text
+mkdir -p assets
+${EDITOR:-nano} assets/context.txt
+
+# required: secrets (see Step 6)
+${EDITOR:-nano} .env
+
+python app.py
+```
+
+Open `dashboard.html` after the agent runs (it updates continuously).
 
 ---
 
@@ -11,10 +37,8 @@ Python agent that searches [Freelancer.com](https://www.freelancer.com) for fixe
 3. **Enrich** — Loads full project description via the API.
 4. **RAG** — Embeds the job text and retrieves similar chunks from `assets/context.txt` (FAISS + Gemini embeddings).
 5. **Decide** — Gemini returns YES/NO and a 0–100 score; if below `MIN_SCORE`, the project is skipped.
-6. **Notify** — Sends an HTML message to Telegram with score, suggested bid amount, and proposal draft.
-7. **Optional auto-bid** — If `AUTO_BID` is true, calls the Freelancer API to place a bid (use with care).
-
-A **heartbeat** file (`database/heartbeat.txt`) and a background **Telegram bot** thread support `/status` and runtime config overrides.
+6. **Optional auto-bid** — If `AUTO_BID` is true, calls the Freelancer API to place a bid (use with care).
+7. **Dashboard** — Renders `dashboard.html` + `dashboard.txt` from the SQLite DB so you can monitor runs locally.
 
 ---
 
@@ -25,8 +49,6 @@ A **heartbeat** file (`database/heartbeat.txt`) and a background **Telegram bot*
 | **Python 3.10+** (3.11+ recommended) | Runtime |
 | **Freelancer.com OAuth token** | API access (`freelancersdk`) |
 | **Google AI (Gemini) API key** | Chat model + embeddings (`langchain-google-genai`) |
-| **Telegram Bot token** | Notifications + command bot |
-| **Telegram chat ID** | Where alerts are sent; should match the bot’s allowed chat for commands |
 
 You also need the project assets:
 
@@ -110,29 +132,13 @@ Create a `.env` file in the project root (optional but recommended). The project
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `FREELANCER_TOKEN` | Yes | Freelancer OAuth token for the API |
-| `GEMINI_KEY` | Yes | Google Gemini / Google AI API key |
-| `GOOGLE_API_KEY` | No (alias) | Optional override. If set, it takes precedence over `GEMINI_KEY`. |
-| `TELEGRAM_TOKEN` | Yes for Telegram | Bot token from [@BotFather](https://t.me/BotFather) |
-| `TELEGRAM_CHAT_ID` | Yes for notifications | Numeric chat ID (user or group) for `sendMessage` |
-| `TELEGRAM_PROXY` | No | Route Telegram traffic via proxy/VPN (e.g. `http://host:port` or `https://host:port`). |
-| `HEARTBEAT_PATH` | No | Path to heartbeat file (default `database/heartbeat.txt`) |
-| `HEARTBEAT_STALE_SEC` | No | Seconds after which `/status` reports stale (default `120`) |
-
-**Telegram chat ID**
-
-- Message your bot, then open `https://api.telegram.org/bot<TELEGRAM_TOKEN>/getUpdates` and read `message.chat.id`, or use a bot like `@userinfobot`.
-- For a **group**, add the bot to the group and read `chat.id` from `getUpdates` (often negative for groups).
-- Set `TELEGRAM_CHAT_ID` to **only** the ID (digits, optional leading `-` for groups). Do not append URL query strings.
+| `GOOGLE_API_KEY` | Yes | Google Gemini / Google AI API key |
 
 **Example `.env`:**
 
 ```env
 FREELANCER_TOKEN=your_freelancer_oauth_token
-GEMINI_KEY=your_google_ai_api_key
-TELEGRAM_TOKEN=123456:ABC-DEF...
-TELEGRAM_CHAT_ID=-1001234567890
-# Optional: route Telegram traffic through a proxy/VPN
-# TELEGRAM_PROXY=http://127.0.0.1:8080
+GOOGLE_API_KEY=your_google_ai_api_key
 ```
 
 If you do not use a `.env` file, export the same names in your shell before running.
@@ -147,15 +153,13 @@ Edit these **before** running if defaults do not match your needs:
 |---------|---------|
 | `SEARCH_QUERY` | Freelancer search query string |
 | `MIN_PRICE` | Minimum average price (USD) in search filter |
-| `LIMIT` | Max projects returned per search (overridable at runtime via Telegram) |
+| `LIMIT` | Max projects returned per search |
 | `PROJECT_AGE` | Only consider jobs submitted within this many **hours** |
 | `MAX_BID_ON_PROJECT` | Skip jobs that already have more than this many bids |
 | `ALLOWED_CURR` / `ALLOWED_CONT` | Currency and allowed client country filters |
 | `MIN_SCORE` | Minimum AI score (0–100) to consider bidding |
 | `AUTO_BID` | `False` recommended: if `True`, the agent **places real bids** automatically |
-| `SEARCH_INTERVAL` | Printed at startup; **note:** the periodic scheduler loop in `app.py` is **commented out** (see below) |
-
-Runtime overrides (without editing files) are stored in `configs/runtime_overrides.json` when you use Telegram commands (see below).
+| `SEARCH_INTERVAL` | Minutes between cycles when running continuously (default is used by `app.py`) |
 
 ---
 
@@ -170,31 +174,71 @@ python app.py
 Expected behavior:
 
 1. SQLite DB is initialized under `database/`.
-2. Heartbeat daemon and Telegram polling thread start.
-3. One **batch** runs: fetch → filter → score → Telegram for qualifying projects.
-
-**Important:** In the current `app.py`, the `while True` scheduler is **commented out**. The process runs **`run()` once** and then exits (except threads may keep the process alive briefly depending on your environment). To run repeatedly (e.g. every 15 minutes), either:
-
-- Uncomment and fix the scheduler loop in `app.py`, or  
-- Use **cron**, **systemd timers**, or another job runner to invoke `python app.py` on a schedule.
+2. The agent runs immediately once, then continues every `SEARCH_INTERVAL` minutes (see `app.py` → `start_scheduler()`).
+3. A local dashboard is rendered to `dashboard.html` + `dashboard.txt`.
 
 ---
 
-## Telegram bot commands
+## Run on boot (systemd, recommended)
 
-Commands are handled in `src/telegram_bot.py`. If `TELEGRAM_CHAT_ID` is set, only that chat can use commands (see `_allowed_chat`).
+This repo includes a unit file at `deploy/autobidagent.service`. Use it to start the agent automatically on every system boot.
 
-| Command | Action |
-|---------|--------|
-| `/help` or `/start` | Help text |
-| `/config` | Show effective `LIMIT`, `MAX_BID_ON_PROJECT`, `PROJECT_AGE`, `AUTO_BID`, `MIN_SCORE` |
-| `/set KEY VALUE` | Set a runtime override, e.g. `/set LIMIT 25` |
-| `/setlimit N` | Shortcut for `LIMIT` |
-| `/setmaxbid N` | `MAX_BID_ON_PROJECT` |
-| `/setprojectage HOURS` | `PROJECT_AGE` |
-| `/setminscore N` | `MIN_SCORE` (0–100) |
-| `/setautobid true\|false` | `AUTO_BID` |
-| `/status` | Heartbeat: process alive or stale |
+### 1) Create a secrets file for systemd
+
+Create `deploy/.env` (this file is loaded by the service via `EnvironmentFile=`):
+
+```bash
+cd /home/tic/Desktop/github/AutoBidAgent
+${EDITOR:-nano} deploy/.env
+```
+
+Minimum keys to set in `deploy/.env`:
+
+- `FREELANCER_TOKEN=...`
+- `GOOGLE_API_KEY=...`
+
+### 2) Install the service
+
+```bash
+sudo cp deploy/autobidagent.service /etc/systemd/system/autobidagent.service
+sudo systemctl daemon-reload
+```
+
+If your repo path is different, edit the installed unit:
+
+```bash
+sudo systemctl edit --full autobidagent.service
+```
+
+### 3) Enable and start (starts now + on boot)
+
+```bash
+sudo systemctl enable --now autobidagent.service
+```
+
+### 4) Day-to-day commands (precise)
+
+```bash
+sudo systemctl status autobidagent.service
+sudo systemctl restart autobidagent.service
+sudo systemctl stop autobidagent.service
+
+# live logs
+journalctl -u autobidagent.service -f
+
+# last 200 lines
+journalctl -u autobidagent.service -n 200 --no-pager
+```
+
+### 5) Dashboard location
+
+By default the service writes:
+
+- `dashboard.html`
+- `dashboard.txt`
+- `bids_log.txt`
+
+in the repo `WorkingDirectory` (see `configs/config.py` for `DASHBOARD_*` / `BIDS_LOG_PATH`).
 
 ---
 
@@ -202,24 +246,20 @@ Commands are handled in `src/telegram_bot.py`. If `TELEGRAM_CHAT_ID` is set, onl
 
 ```
 AutoBidAgent/
-├── app.py                 # Entry: init DB, threads, single run()
+├── app.py                 # Entry: init DB, continuous scheduler loop
 ├── configs/
 │   ├── config.py          # Defaults + env reads
-│   └── runtime_overrides.json   # Created when you /set via Telegram
+│   └── api_keys.py         # Reads secrets from env
 ├── assets/
 │   └── context.txt               # RAG source text
 ├── database/
 │   ├── freelancer_projects.db   # SQLite (created on first run)
-│   └── heartbeat.txt            # Last alive timestamp
 ├── src/
 │   ├── brain.py           # Gemini: score + proposal
 │   ├── rag.py             # FAISS + embeddings (loads at import)
 │   ├── freelancer.py      # Freelancer API wrapper
 │   ├── database.py        # SQLite helpers
-│   ├── telegram.py        # Outbound notifications
-│   ├── telegram_bot.py    # Long-polling command bot
-│   ├── settings.py        # Runtime overrides
-│   └── heartbeat.py
+│   └── dashboard.py        # Renders dashboard.html/txt from DB
 └── requirements.txt
 ```
 
@@ -230,7 +270,6 @@ AutoBidAgent/
 | Issue | What to check |
 |-------|----------------|
 | `ImportError` for `langchain_*` | `pip install -r requirements.txt` and add `langchain-core` / `langchain-text-splitters` if needed |
-| Telegram send fails | `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` correct; bot not blocked; group bot privacy settings if in a group |
 | No projects | Relax `MIN_PRICE`, `PROJECT_AGE`, country filters, or `SEARCH_QUERY`; check Freelancer API quotas |
 | Gemini errors | API key billing/quotas; model names still valid in your region |
 | RAG fails on startup | Ensure `assets/context.txt` exists and is readable |
@@ -242,7 +281,6 @@ AutoBidAgent/
 - Rotate any keys that were ever committed or shared.
 - Keep secrets out of the repo (use `.env` and never hard-code tokens).
 - Keep `AUTO_BID` off until you trust scoring and proposals.
-- Restrict who can talk to your Telegram bot (`TELEGRAM_CHAT_ID`).
 
 ---
 

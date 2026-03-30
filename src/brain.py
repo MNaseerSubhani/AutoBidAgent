@@ -3,7 +3,8 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from configs.config import *
 
-from src.api_keys import * 
+from configs.api_keys import * 
+
 
 
 
@@ -50,8 +51,8 @@ def analysze_project(project, context):
 
     decision, score = res.split("|")
 
-
-    return decision == "YES", int(score)
+    decision = decision.strip().upper()
+    return decision, int(score)
 
 
 

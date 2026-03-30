@@ -23,7 +23,6 @@ from freelancersdk.resources.projects import get_projects
 from freelancersdk.resources.projects.projects import get_bids
 from freelancersdk.exceptions import ProjectsNotFoundException
 from configs.config import *
-from src.settings import get as setting
 import time
 
 
@@ -46,7 +45,7 @@ class FreeLancer:
                 self.session,
                 query=SEARCH_QUERY,
                 search_filter=search_filter,
-                limit=setting("LIMIT"),
+                limit=LIMIT,
             )
 
         except ProjectsNotFoundException as e:
@@ -63,7 +62,7 @@ class FreeLancer:
         """
         filtered = []
         now = int(time.time())
-        project_age_h = setting("PROJECT_AGE")
+        project_age_h = PROJECT_AGE
         five_hours_ago = now - (project_age_h * 3600)
 
         for proj in projects:
@@ -100,8 +99,8 @@ class FreeLancer:
 
             is_recent = submit_time >= five_hours_ago
             # Apply your filter conditions
-            max_bids = setting("MAX_BID_ON_PROJECT")
-            if currency in ALLOWED_CURR and client_country in ALLOWED_CONT and is_recent and is_active and bid_count <= max_bids:
+            max_bids = MAX_BID_ON_PROJECT
+            if currency in ALLOWED_CURR and client_country  in ALLOWED_CONT and is_recent and is_active and bid_count <= max_bids:
                 
                 db_ready = {
                     "project_id": project_id,
@@ -164,11 +163,20 @@ class FreeLancer:
         }
 
         try:
-            return place_project_bid(self.session, **bid_data)
+            resp = place_project_bid(self.session, **bid_data)
+            if resp is None:
+                return {"success": False, "error": "Freelancer API returned empty response"}
+            return {"success": True, "response": resp}
         except BidNotPlacedException as e:
             print(('Error message: %s' % e))
             print(('Error code: %s' % e.error_code))
-            return None
+            return {
+                "success": False,
+                "error": str(e) or "BidNotPlacedException",
+                "error_code": getattr(e, "error_code", None),
+            }
+        except Exception as e:
+            return {"success": False, "error": repr(e)}
 
     
 

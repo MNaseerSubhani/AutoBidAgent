@@ -1,0 +1,17 @@
+[Unit]
+Description=AutoBidAgent always-on local bidder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/tic/Desktop/github/AutoBidAgent
+ExecStart=/usr/bin/python3 /home/tic/Desktop/github/AutoBidAgent/app.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/tic/Desktop/github/AutoBidAgent/deploy/.env
+
+[Install]
+WantedBy=multi-user.target
+

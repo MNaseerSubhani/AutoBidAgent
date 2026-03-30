@@ -7,9 +7,12 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 # from PyPDF2 import PdfReader
 
+from configs.api_keys import *
 
+GEMINI_KEY = "AIzaSyD055PyOjKcBQxLaKFLUTvLeOB0qNEph1g"
 
-
+# Force them into the system environment so other modules can see them
+os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
 # 2. Load text file of projects
 with open("assets/context.txt", "r", encoding="utf-8") as f:
     projects_text = f.read()
