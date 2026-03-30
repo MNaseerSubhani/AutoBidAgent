@@ -72,8 +72,8 @@ Use the repository root as the **working directory** when you run the app (paths
 **Linux / macOS:**
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+conda venv create --name autobid
+conda activate autobid
 ```
 
 **Windows (PowerShell):**
