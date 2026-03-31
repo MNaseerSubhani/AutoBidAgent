@@ -498,6 +498,47 @@ def get_recent_bid_failures(limit: int = 50) -> List[Tuple[str, int, str, str]]:
     return out
 
 
+def get_scanned_projects(limit: int = 500) -> List[Tuple[int, str, str, Optional[int], Optional[str], str]]:
+    """All stored projects (newest first): (project_id, url, title, score, decision, first_seen)."""
+    conn = _connect()
+    rows = conn.execute(
+        """
+        SELECT
+            p.project_id AS project_id,
+            COALESCE(
+                NULLIF(TRIM(p.url), ''),
+                'https://www.freelancer.com/projects/' || CAST(p.project_id AS TEXT)
+            ) AS url,
+            COALESCE(NULLIF(TRIM(p.title), ''), '(no title)') AS title,
+            p.score AS score,
+            p.decision AS decision,
+            COALESCE(p.first_seen, '') AS first_seen
+        FROM projects p
+        ORDER BY p.first_seen DESC
+        LIMIT ?
+        """,
+        (limit,),
+    ).fetchall()
+    conn.close()
+    out: List[Tuple[int, str, str, Optional[int], Optional[str], str]] = []
+    for r in rows:
+        sid = r["score"]
+        score_val: Optional[int] = None if sid is None else int(sid)
+        dec = r["decision"]
+        decision_val: Optional[str] = None if dec is None or str(dec).strip() == "" else str(dec)
+        out.append(
+            (
+                int(r["project_id"]),
+                str(r["url"] or ""),
+                str(r["title"] or ""),
+                score_val,
+                decision_val,
+                str(r["first_seen"] or ""),
+            )
+        )
+    return out
+
+
 def set_agent_state(key: str, value: str) -> None:
     conn = _connect()
     conn.execute(

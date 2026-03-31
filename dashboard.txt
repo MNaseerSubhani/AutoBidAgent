@@ -1,8 +1,8 @@
-AutoBidAgent Dashboard @ 2026-03-31T01:05:15Z
+AutoBidAgent Dashboard @ 2026-03-31T23:15:20Z
 
-Total projects stored: 3
-Bid submit %: 0.0% (0/3 projects)
-Success %: 0.0% (0/3 projects)
+Total projects stored: 7
+Bid submit %: 0.0% (0/7 projects)
+Success %: 0.0% (0/7 projects)
 Failure events: 0
 Retry queue pending: 0 (errors: 0)
 Last attempt: 
@@ -11,5 +11,14 @@ Last success:
 Top countries (attempts):
 
 Top countries (success):
+
+Scanned projects (newest first, up to 500):
+  - 2026-03-31 20:03:53  id=40339680  score=75  decision=YES  https://www.freelancer.com/projects/40339680  Autonomous Recon Ball Robot Design
+  - 2026-03-31 17:03:24  id=40339154  score=10  decision=NO  https://www.freelancer.com/projects/40339154  Outbound Sales Call Center Setup
+  - 2026-03-31 12:07:22  id=40338692  score=0  decision=NO  https://www.freelancer.com/projects/40338692  Custom Jewelry Design Concepts
+  - 2026-03-31 09:06:40  id=40338361  score=15  decision=NO  https://www.freelancer.com/projects/40338361  Leadzilla Setup for Premium Construction Brand You will need to work possibly with another freelancer unless you can do all of this in house. - 31/03/2026 04:55 EDT
+  - 2026-03-31 01:05:12  id=40336919  score=20  decision=NO  https://www.freelancer.com/projects/40336919  AI Marketing Video
+  - 2026-03-31 01:05:07  id=40337162  score=10  decision=NO  https://www.freelancer.com/projects/40337162  Professional Vision Video Shorts
+  - 2026-03-31 01:05:04  id=40337498  score=20  decision=NO  https://www.freelancer.com/projects/40337498  Extract Photos from Jitterbug Phone
 
 Unsuccessful bids (recent):

@@ -13,7 +13,7 @@ ALLOWED_CONT = {'US', 'GB', 'DE', 'FR', 'SE', 'CH', 'NL', 'AE', 'SA', 'SG', 'UK'
 
 
 PROJECT_AGE = 10    #in hours
-SEARCH_QUERY = 'computer vision'
+SEARCH_QUERY = 'computer vision machine learning image processing'
 LIMIT = 200
 
 

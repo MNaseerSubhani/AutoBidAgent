@@ -1,10 +1,15 @@
 import html
 import os
 from datetime import datetime
-from typing import Any, List, Tuple
+from typing import List, Optional, Tuple
 
 from configs.config import DASHBOARD_HTML_PATH, DASHBOARD_TXT_PATH
-from src.database import get_country_breakdown, get_dashboard_summary, get_recent_bid_failures
+from src.database import (
+    get_country_breakdown,
+    get_dashboard_summary,
+    get_recent_bid_failures,
+    get_scanned_projects,
+)
 
 
 def _pct(value: float) -> str:
@@ -46,10 +51,50 @@ def _format_bid_failures(rows: List[Tuple[str, int, str, str]]) -> str:
     return "<table class='tbl'>" + head + "<tbody>" + "".join(items) + "</tbody></table>"
 
 
+def _truncate(s: str, max_len: int) -> str:
+    s = s.strip()
+    if len(s) <= max_len:
+        return s
+    return s[: max_len - 1] + "…"
+
+
+def _format_scanned_projects(rows: List[Tuple[int, str, str, Optional[int], Optional[str], str]]) -> str:
+    if not rows:
+        return "<div class='muted'>No projects stored yet.</div>"
+    items = []
+    for project_id, url, title, score, decision, first_seen in rows:
+        safe_url = html.escape(url, quote=True)
+        label = html.escape(_truncate(title, 72))
+        safe_score = "—" if score is None else html.escape(str(int(score)))
+        safe_dec = "—" if decision is None else html.escape(str(decision))
+        safe_when = html.escape(first_seen)
+        safe_id = html.escape(str(project_id))
+        items.append(
+            "<tr>"
+            f"<td class='num' style='white-space:nowrap;'>{safe_when}</td>"
+            f"<td class='num'>{safe_id}</td>"
+            f"<td><a href=\"{safe_url}\" target=\"_blank\" rel=\"noopener noreferrer\">{label}</a></td>"
+            f"<td class='num'>{safe_score}</td>"
+            f"<td>{safe_dec}</td>"
+            "</tr>"
+        )
+    head = (
+        "<thead><tr>"
+        "<th class='num'>First seen</th>"
+        "<th class='num'>ID</th>"
+        "<th>Project</th>"
+        "<th class='num'>Score</th>"
+        "<th>Decision</th>"
+        "</tr></thead>"
+    )
+    return "<table class='tbl'>" + head + "<tbody>" + "".join(items) + "</tbody></table>"
+
+
 def render_dashboard_files() -> None:
     summary = get_dashboard_summary()
     breakdown = get_country_breakdown()
     bid_failures = get_recent_bid_failures(80)
+    scanned = get_scanned_projects(500)
 
     generated_at = summary.get("generated_at") or ""
     last_project_seen = summary.get("last_project_seen") or ""
@@ -152,6 +197,14 @@ def render_dashboard_files() -> None:
         </div>
 
         <div class="card" style="grid-column: span 12;">
+          <div style="font-weight:700;">Scanned projects</div>
+          <div class="muted" style="margin-top:6px; margin-bottom:10px;">
+            Every project saved from search, with Freelancer URL, AI score, and YES/NO decision. Newest first (up to 500). Score and decision show — until analysis completes.
+          </div>
+          {_format_scanned_projects(scanned)}
+        </div>
+
+        <div class="card" style="grid-column: span 12;">
           <div style="font-weight:700;">Unsuccessful bids (recent)</div>
           <div class="muted" style="margin-top:6px; margin-bottom:10px;">Project links and API error message. Newest first (up to 80 events).</div>
           {_format_bid_failures(bid_failures)}
@@ -188,6 +241,12 @@ def render_dashboard_files() -> None:
     txt_out.append("Top countries (success):")
     for c, n in (breakdown.get("success") or []):
         txt_out.append(f"  - {c}: {n}")
+    txt_out.append("")
+    txt_out.append("Scanned projects (newest first, up to 500):")
+    for pid, url, title, score, decision, first_seen in scanned:
+        sc = "—" if score is None else str(int(score))
+        dec = "—" if decision is None else decision
+        txt_out.append(f"  - {first_seen}  id={pid}  score={sc}  decision={dec}  {url}  {title}")
     txt_out.append("")
     txt_out.append("Unsuccessful bids (recent):")
     for when, pid, url, err in bid_failures:
