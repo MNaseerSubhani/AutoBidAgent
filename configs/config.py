@@ -1,24 +1,23 @@
 from configs.api_keys import *
 
 ALLOWED_CURR = {'USD', 'EUR', 'AUD', 'GBP', 'CAD'}
-
-
+MIN_PRICE = 100   #in USD
 
 AUTO_BID = True  # keep False for safety
-
 MIN_SCORE = 85
 SEARCH_INTERVAL  = 30   #in minutes 
+ALLOWED_CONT = {'US', 'GB', 'DE', 'FR', 'SE', 'CH', 'NL', 'AE', 'SA', 'SG', 'UK'}
 
 # EXCLUDE_CONT = {'PK', 'IN', 'BD', 'PH', 'NG'}
 
-ALLOWED_CONT = {'US', 'GB', 'CA', 'AU', 'DE', 'FR', 'SE', 'CH', 'NL', 'AE', 'SA', 'SG'}
 
-PROJECT_AGE = 5    #in hours
-SEARCH_QUERY = 'python data analysis computer vision deep learning yolo'
-LIMIT = 20
-MIN_PRICE = 100   #in USD
 
-MAX_BID_ON_PROJECT = 20    
+PROJECT_AGE = 10    #in hours
+SEARCH_QUERY = 'computer vision'
+LIMIT = 200
+
+
+MAX_BID_ON_PROJECT = 50    
 
 # ====================== Dashboard ======================
 DASHBOARD_HTML_PATH = os.environ.get("DASHBOARD_HTML_PATH", "dashboard.html")

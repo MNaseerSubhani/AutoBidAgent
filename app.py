@@ -96,9 +96,12 @@ def run():
         except Exception as e:
             print("Project details fetch failed:", e)
             detail = None
+        
+        
 
         if detail:
             desc = detail.get("description") or ""
+            
             update_description(project_id, desc)
             p["description"] = desc
         
@@ -111,6 +114,7 @@ def run():
             print("Analysis failed (will retry later):", e)
             continue
 
+  
         if not AUTO_BID:
             continue
         if decision != "YES" or score < MIN_SCORE:
@@ -119,6 +123,7 @@ def run():
         try:
             amount = freelancer.generate_bid_amount(p)
             proposal = generate_proposal(p, context)
+
             _place_bid_and_record(p, amount, proposal, decision=decision, score=int(score))
         except Exception as e:
             queue_retry(int(project_id), repr(e), next_retry_at=_utc_iso_after(RETRY_DELAY_SEC))

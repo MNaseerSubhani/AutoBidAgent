@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Any, List, Tuple
 
 from configs.config import DASHBOARD_HTML_PATH, DASHBOARD_TXT_PATH
-from src.database import get_country_breakdown, get_dashboard_summary
+from src.database import get_country_breakdown, get_dashboard_summary, get_recent_bid_failures
 
 
 def _pct(value: float) -> str:
@@ -22,9 +22,34 @@ def _format_countries(rows: List[Tuple[str, int]]) -> str:
     return "<table class='tbl'>" + "".join(items) + "</table>"
 
 
+def _format_bid_failures(rows: List[Tuple[str, int, str, str]]) -> str:
+    if not rows:
+        return "<div class='muted'>No failed bids recorded yet.</div>"
+    items = []
+    for created_at, _pid, url, err in rows:
+        safe_url = html.escape(url, quote=True)
+        label = html.escape(url)
+        safe_err = html.escape(err)
+        safe_when = html.escape(created_at)
+        items.append(
+            "<tr>"
+            f"<td class='num' style='white-space:nowrap;'>{safe_when}</td>"
+            f"<td><a href=\"{safe_url}\" target=\"_blank\" rel=\"noopener noreferrer\">{label}</a></td>"
+            f"<td>{safe_err}</td>"
+            "</tr>"
+        )
+    head = (
+        "<thead><tr>"
+        "<th class='num'>When</th><th>Project</th><th>Reason</th>"
+        "</tr></thead>"
+    )
+    return "<table class='tbl'>" + head + "<tbody>" + "".join(items) + "</tbody></table>"
+
+
 def render_dashboard_files() -> None:
     summary = get_dashboard_summary()
     breakdown = get_country_breakdown()
+    bid_failures = get_recent_bid_failures(80)
 
     generated_at = summary.get("generated_at") or ""
     last_project_seen = summary.get("last_project_seen") or ""
@@ -64,7 +89,9 @@ def render_dashboard_files() -> None:
       .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
       .muted {{ color: #777; }}
       .tbl {{ width: 100%; border-collapse: collapse; }}
-      .tbl td {{ padding: 8px 6px; border-bottom: 1px solid rgba(127,127,127,0.20); }}
+      .tbl th {{ text-align: left; font-weight: 600; padding: 8px 6px; border-bottom: 1px solid rgba(127,127,127,0.35); }}
+      .tbl td {{ padding: 8px 6px; border-bottom: 1px solid rgba(127,127,127,0.20); vertical-align: top; }}
+      .tbl a {{ color: inherit; }}
       .footer {{ margin-top: 18px; color: #888; font-size: 12px; }}
       @media (max-width: 900px) {{ .c3,.c4,.c6 {{ grid-column: span 12; }} }}
     </style>
@@ -123,6 +150,12 @@ def render_dashboard_files() -> None:
             This agent runs continuously on your PC. It records bid attempts and results locally in SQLite, so if internet goes down it will retry when available.
           </div>
         </div>
+
+        <div class="card" style="grid-column: span 12;">
+          <div style="font-weight:700;">Unsuccessful bids (recent)</div>
+          <div class="muted" style="margin-top:6px; margin-bottom:10px;">Project links and API error message. Newest first (up to 80 events).</div>
+          {_format_bid_failures(bid_failures)}
+        </div>
       </div>
 
       <div class="footer">
@@ -155,6 +188,10 @@ def render_dashboard_files() -> None:
     txt_out.append("Top countries (success):")
     for c, n in (breakdown.get("success") or []):
         txt_out.append(f"  - {c}: {n}")
+    txt_out.append("")
+    txt_out.append("Unsuccessful bids (recent):")
+    for when, pid, url, err in bid_failures:
+        txt_out.append(f"  - {when}  {url}  project_id={pid}  {err}")
     txt_out.append("")
 
     with open(DASHBOARD_TXT_PATH, "w", encoding="utf-8") as f:

@@ -463,6 +463,41 @@ def get_country_breakdown(limit: int = 15) -> Dict[str, List[Tuple[str, int]]]:
     return {"attempted": attempted, "success": success}
 
 
+def get_recent_bid_failures(limit: int = 50) -> List[Tuple[str, int, str, str]]:
+    """Recent bid failure events: (created_at, project_id, url, error). Newest first."""
+    conn = _connect()
+    rows = conn.execute(
+        """
+        SELECT
+            e.created_at AS created_at,
+            e.project_id AS project_id,
+            COALESCE(
+                NULLIF(TRIM(p.url), ''),
+                'https://www.freelancer.com/projects/' || CAST(e.project_id AS TEXT)
+            ) AS url,
+            COALESCE(e.error, '') AS error
+        FROM bid_events e
+        JOIN projects p ON p.project_id = e.project_id
+        WHERE e.event_type = 'failure'
+        ORDER BY e.created_at DESC
+        LIMIT ?
+        """,
+        (limit,),
+    ).fetchall()
+    conn.close()
+    out: List[Tuple[str, int, str, str]] = []
+    for r in rows:
+        out.append(
+            (
+                str(r["created_at"] or ""),
+                int(r["project_id"]),
+                str(r["url"] or ""),
+                str(r["error"] or ""),
+            )
+        )
+    return out
+
+
 def set_agent_state(key: str, value: str) -> None:
     conn = _connect()
     conn.execute(

@@ -32,7 +32,7 @@ def analysze_project(project, context):
         Decide:
         1. Should I bid? (YES/NO)
         2. Score (0-100)
-        3. Just precise only print decision and score.
+        3. Just precise only print decision and score. prefer do and done task.
 
         Return:
         YES/NO|score   

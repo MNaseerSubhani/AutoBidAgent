@@ -54,6 +54,7 @@ class FreeLancer:
             return None
         else:
             
+   
             return self.filter_projects(p["projects"])
 
     def filter_projects(self, projects):
@@ -67,6 +68,7 @@ class FreeLancer:
 
         for proj in projects:
             title = proj.get('title') or ''
+            
             if not title.strip():
                 continue
          
@@ -98,10 +100,12 @@ class FreeLancer:
                 submit_time = submit_time // 1000
 
             is_recent = submit_time >= five_hours_ago
+        
             # Apply your filter conditions
             max_bids = MAX_BID_ON_PROJECT
+            
             if currency in ALLOWED_CURR and client_country  in ALLOWED_CONT and is_recent and is_active and bid_count <= max_bids:
-                
+   
                 db_ready = {
                     "project_id": project_id,
                     "title": title,
