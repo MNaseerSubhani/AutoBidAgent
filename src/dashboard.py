@@ -94,7 +94,7 @@ def render_dashboard_files() -> None:
     summary = get_dashboard_summary()
     breakdown = get_country_breakdown()
     bid_failures = get_recent_bid_failures(80)
-    scanned = get_scanned_projects(500)
+    scanned = get_scanned_projects(30)
 
     generated_at = summary.get("generated_at") or ""
     last_project_seen = summary.get("last_project_seen") or ""
@@ -199,7 +199,7 @@ def render_dashboard_files() -> None:
         <div class="card" style="grid-column: span 12;">
           <div style="font-weight:700;">Scanned projects</div>
           <div class="muted" style="margin-top:6px; margin-bottom:10px;">
-            Every project saved from search, with Freelancer URL, AI score, and YES/NO decision. Newest first (up to 500). Score and decision show — until analysis completes.
+            Every project saved from search, with Freelancer URL, AI score, and YES/NO decision. Newest first (last 30). Score and decision show — until analysis completes.
           </div>
           {_format_scanned_projects(scanned)}
         </div>
@@ -242,7 +242,7 @@ def render_dashboard_files() -> None:
     for c, n in (breakdown.get("success") or []):
         txt_out.append(f"  - {c}: {n}")
     txt_out.append("")
-    txt_out.append("Scanned projects (newest first, up to 500):")
+    txt_out.append("Scanned projects (newest first, last 30):")
     for pid, url, title, score, decision, first_seen in scanned:
         sc = "—" if score is None else str(int(score))
         dec = "—" if decision is None else decision

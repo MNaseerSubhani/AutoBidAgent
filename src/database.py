@@ -498,7 +498,7 @@ def get_recent_bid_failures(limit: int = 50) -> List[Tuple[str, int, str, str]]:
     return out
 
 
-def get_scanned_projects(limit: int = 500) -> List[Tuple[int, str, str, Optional[int], Optional[str], str]]:
+def get_scanned_projects(limit: int = 30) -> List[Tuple[int, str, str, Optional[int], Optional[str], str]]:
     """All stored projects (newest first): (project_id, url, title, score, decision, first_seen)."""
     conn = _connect()
     rows = conn.execute(
