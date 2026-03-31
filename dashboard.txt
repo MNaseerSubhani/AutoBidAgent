@@ -1,0 +1,15 @@
+AutoBidAgent Dashboard @ 2026-03-31T01:05:15Z
+
+Total projects stored: 3
+Bid submit %: 0.0% (0/3 projects)
+Success %: 0.0% (0/3 projects)
+Failure events: 0
+Retry queue pending: 0 (errors: 0)
+Last attempt: 
+Last success: 
+
+Top countries (attempts):
+
+Top countries (success):
+
+Unsuccessful bids (recent):
