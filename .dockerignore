@@ -1,0 +1,15 @@
+# Do not copy secrets into the image build context
+.env
+.env.*
+!.env.example
+*.local
+
+.git
+__pycache__
+*.py[cod]
+.venv
+venv
+
+# Local SQLite (created at runtime; do not bake host DB into the image)
+database/
+*.db

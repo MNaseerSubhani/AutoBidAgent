@@ -1,5 +1,3 @@
-import os
-from dotenv import load_dotenv
 from langchain_community.vectorstores import FAISS
 # Change: Import Google instead of OpenAI
 from langchain_google_genai import GoogleGenerativeAIEmbeddings 
@@ -9,16 +7,6 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from configs.api_keys import *
 
-load_dotenv()
-
-GEMINI_KEY = os.environ.get("GOOGLE_API_KEY") or GEMINI_KEY
-if not GEMINI_KEY or GEMINI_KEY.startswith("YOUR_"):
-    raise RuntimeError(
-        "Missing GOOGLE_API_KEY. Set it via environment variables or a .env file."
-    )
-
-# Force them into the system environment so other modules can see them
-os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
 # 2. Load text file of projects
 with open("assets/context.txt", "r", encoding="utf-8") as f:
     projects_text = f.read()

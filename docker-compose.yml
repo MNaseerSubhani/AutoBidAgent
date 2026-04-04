@@ -1,0 +1,8 @@
+version: '3'
+services:
+  autobidder:
+    # Use your exact Docker Hub repository name here
+    image: naseer3969/autobidagent:v0
+    restart: always
+    env_file:
+      - .env

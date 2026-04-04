@@ -1,36 +1,116 @@
 # AutoBidAgent
 
-Python agent that searches [Freelancer.com](https://www.freelancer.com) for fixed-price projects matching your filters, scores each new project with **Google Gemini** against your portfolio text (RAG), optionally drafts a proposal, and can optionally place bids automatically. It also writes a local HTML/TXT dashboard.
+Python agent that searches [Freelancer.com](https://www.freelancer.com) for fixed-price projects matching your filters, against your portfolio text (RAG), drafts a proposal, and can place bids automatically. It also writes a local HTML/TXT dashboard.
 
 ---
 
-## Quickstart (run locally)
+## 1 Quickstart (run locally on any OS with Docker)
+
+### Step 1 — Freelancer API token
+
+1. Log in to [Freelancer.com](https://www.freelancer.com) and open the [developer / API](https://www.freelancer.com/api) area (create a developer app if required).
+
+---
+### Step 2 — Google Gemini API key
+
+1. Open [Google AI Studio](https://aistudio.google.com/) (or your Google Cloud / Gemini setup).
+2. Create an API key with access to the models your code expects.
+
+
+**Model names in this repo** (if Google deprecates or renames them, update in code):
+
+- Chat: `gemini-3.1-flash-lite-preview` — `src/brain.py`
+- Embeddings: `gemini-embedding-2-preview` — `src/rag.py`
+
+---
+
+### Step 3 — Environment variables
+
+- Create a `.env` file and add `FREELANCER_TOKEN` and `GOOGLE_API_KEY`. As:
+
+```
+FREELANCER_TOKEN = freelancerToken 
+GOOGLE_API_KEY = googapitoken
+```
+
+### Step 4 — Create docker-compose.yml 
+```
+version: '3'
+services:
+  autobidder:
+    image: naseer3969/autobidagent:v0
+    restart: always
+    env_file:
+      - .env
+```
 
 ```bash
-git clone <your-repo-url>
-cd AutoBidAgent
+docker compose up -d                 # run image 
+docker compose ps                    # running services
+docker compose logs -f autobidder    # follow container logs
+docker compose exec autobidder bash  # shell inside the container
+```
 
-python3 -m venv .venv
-source .venv/bin/activate
 
-pip install --upgrade pip
+## 2 Make Changes in the code
+
+### Step 1 — Init the repo
+```
+git clone https://github.com/Olektra-AI/AutoBidAgent.git
+```
+### Step 2 — Create enviorment
+```
+conda env create --name autobid
+conda activate autobid
+
+```
+
+### Step 3 — Install requirements.txt
+
+```
 pip install -r requirements.txt
+```
 
-# required: your RAG/portfolio text
-mkdir -p assets
-${EDITOR:-nano} assets/context.txt
+### Step 4 — Run app
 
-# required: secrets (see Step 6)
-${EDITOR:-nano} .env
-
+```
 python app.py
 ```
 
-Open `dashboard.html` after the agent runs (it updates continuously).
+### Step 5 — Build in docker, run and push
 
----
+```
+docker build -t naseer3969/autobidagent:v0 .   #build image
+docker run naseer3969/autobidagent:v0          # run docker image
+docker push naseer3969/autobidagent:v0         # push to docker hub
 
-## What it does (flow)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# What it does (flow)
 
 1. **Search** — Uses the Freelancer API with filters (currency, country, project age, bid count, etc.; see `configs/config.py`).
 2. **Deduplicate** — Skips projects already stored in SQLite (`database/freelancer_projects.db`).
@@ -56,96 +136,8 @@ You also need the project assets:
 
 ---
 
-## Step 1 — Clone and enter the project
 
-```bash
-git clone <your-repo-url>
-cd AutoBidAgent
-```
-
-Use the repository root as the **working directory** when you run the app (paths like `assets/` and `database/` are relative).
-
----
-
-## Step 2 — Create a virtual environment
-
-**Linux / macOS:**
-
-```bash
-conda venv create --name autobid
-conda activate autobid
-```
-
-**Windows (PowerShell):**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
----
-
-## Step 3 — Install dependencies
-
-```bash
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-If startup fails with missing modules, install the usual LangChain companions (they are often pulled in automatically):
-
-```bash
-pip install langchain-core langchain-text-splitters
-```
-
----
-
-## Step 4 — Freelancer API token
-
-1. Log in to [Freelancer.com](https://www.freelancer.com) and open the [developer / API](https://www.freelancer.com/api) area (create a developer app if required).
-2. Obtain an **OAuth token** usable with the official Python SDK (`freelancersdk`).
-
-You will pass this as `FREELANCER_TOKEN` (see Step 6). The app uses it in `src/freelancer.py` via `Session(oauth_token=...)`.
-
----
-
-## Step 5 — Google Gemini API key
-
-1. Open [Google AI Studio](https://aistudio.google.com/) (or your Google Cloud / Gemini setup).
-2. Create an API key with access to the models your code expects.
-
-The code reads `GEMINI_KEY` / `GOOGLE_API_KEY` from your `.env` (and sets `GOOGLE_API_KEY` for the Google LangChain SDK in `src/brain.py` and `src/rag.py`).
-
-**Model names in this repo** (if Google deprecates or renames them, update in code):
-
-- Chat: `gemini-3.1-flash-lite-preview` — `src/brain.py`
-- Embeddings: `gemini-embedding-2-preview` — `src/rag.py`
-
----
-
-## Step 6 — Environment variables
-
-**Do not commit real secrets.** Defaults in `configs/config.py` are placeholders; override everything in production.
-
-Create a `.env` file in the project root (optional but recommended). The project uses `python-dotenv` via `configs/api_keys.py` (so tokens work when you run `python app.py`).
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `FREELANCER_TOKEN` | Yes | Freelancer OAuth token for the API |
-| `GOOGLE_API_KEY` | Yes | Google Gemini / Google AI API key |
-
-**Example `.env`:**
-
-```env
-FREELANCER_TOKEN=your_freelancer_oauth_token
-GOOGLE_API_KEY=your_google_ai_api_key
-```
-
-If you do not use a `.env` file, export the same names in your shell before running.
-
----
-
-## Step 7 — Configure search and safety (`configs/config.py`)
+##  Configure search and safety (`configs/config.py`)
 
 Edit these **before** running if defaults do not match your needs:
 
@@ -163,13 +155,7 @@ Edit these **before** running if defaults do not match your needs:
 
 ---
 
-## Step 8 — First run
 
-From the **repository root**, with the virtual environment activated:
-
-```bash
-python app.py
-```
 
 Expected behavior:
 
@@ -200,7 +186,7 @@ AutoBidAgent/
 ├── app.py                 # Entry: init DB, continuous scheduler loop
 ├── configs/
 │   ├── config.py          # Defaults + env reads
-│   └── api_keys.py         # Reads secrets from env
+│   └── api_keys.py        # Reads secrets from env
 ├── assets/
 │   └── context.txt               # RAG source text
 ├── database/
@@ -210,7 +196,7 @@ AutoBidAgent/
 │   ├── rag.py             # FAISS + embeddings (loads at import)
 │   ├── freelancer.py      # Freelancer API wrapper
 │   ├── database.py        # SQLite helpers
-│   └── dashboard.py        # Renders dashboard.html/txt from DB
+│   └── dashboard.py       # Renders dashboard.html/txt from DB
 └── requirements.txt
 ```
 

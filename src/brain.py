@@ -1,5 +1,3 @@
-import os
-from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from configs.config import *
 
@@ -78,6 +76,7 @@ def generate_proposal(project, context):
         - Put my Name as Naseer if needed
         - do not add * on point labels
         - make it like human writen 
+        NOTE: The proposal should be direct , no sugatcoating. 
         """
 
     return llm.invoke(prompt).content[0]['text']

@@ -1,6 +1,20 @@
 import os
 
-FREELANCER_TOKEN = os.environ.get("FREELANCER_TOKEN", "xc6qnmDAMcVcndDkbsrOsLI2YDaOoN ")
-GEMINI_KEY = os.environ.get("GOOGLE_API_KEY", "AIzaSyD055PyOjKcBQxLaKFLUTvLeOB0qNEph1g")
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "6367003746:AAGblYEFcPRWR7q_suIo062_9dn3nSzglWA")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "-975620546&text=")
+from dotenv import load_dotenv
+
+# Load project-root `.env` before reading secrets (works for `python app.py` and imports).
+load_dotenv()
+
+
+def _require(name: str) -> str:
+    val = (os.environ.get(name) or "").strip()
+    if not val:
+        raise RuntimeError(
+            f"Missing required environment variable {name}. "
+        )
+    return val
+
+
+FREELANCER_TOKEN = _require("FREELANCER_TOKEN")
+GEMINI_KEY = _require("GOOGLE_API_KEY")
+os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
