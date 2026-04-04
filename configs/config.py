@@ -23,6 +23,8 @@ MAX_BID_ON_PROJECT = 50
 DASHBOARD_HTML_PATH = os.environ.get("DASHBOARD_HTML_PATH", "dashboard.html")
 DASHBOARD_TXT_PATH = os.environ.get("DASHBOARD_TXT_PATH", "dashboard.txt")
 BIDS_LOG_PATH = os.environ.get("BIDS_LOG_PATH", "bids_log.txt")
+# HTTP server for dashboard (0 = disabled). In Docker, map this port to the host (e.g. 8080:8080).
+DASHBOARD_PORT = int(os.environ.get("DASHBOARD_PORT", "8080"))
 
 # ====================== Retry policy ======================
 RETRY_DELAY_SEC = int(os.environ.get("RETRY_DELAY_SEC", "900"))  # 15 minutes

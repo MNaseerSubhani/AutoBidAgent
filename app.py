@@ -1,3 +1,8 @@
+import functools
+import http.server
+import os
+import socketserver
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 import schedule
@@ -10,6 +15,26 @@ from src.brain import *
 from src.dashboard import render_dashboard_files
 
 freelancer = FreeLancer(FREELANCER_TOKEN)
+
+
+def _start_dashboard_http_server() -> None:
+    """Serve dashboard HTML over HTTP (bind 0.0.0.0) so Docker port mapping works."""
+    if DASHBOARD_PORT <= 0:
+        return
+    root = os.path.dirname(os.path.abspath(DASHBOARD_HTML_PATH)) or "."
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+    class _ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+
+    try:
+        httpd = _ReusableThreadingTCPServer(("0.0.0.0", DASHBOARD_PORT), handler)
+    except OSError as e:
+        print(f"Dashboard HTTP server could not bind 0.0.0.0:{DASHBOARD_PORT}: {e}")
+        return
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    name = os.path.basename(DASHBOARD_HTML_PATH)
+    print(f"Dashboard in browser: http://localhost:{DASHBOARD_PORT}/{name}")
+
 
 def _utc_iso_after(seconds_from_now: int) -> str:
     return (datetime.now(timezone.utc) + timedelta(seconds=seconds_from_now)).isoformat(timespec="seconds")
@@ -198,6 +223,7 @@ def run():
 # ====================== Scheduler ======================
 def start_scheduler(interval_minutes=30):
     init_db()
+    _start_dashboard_http_server()
 
     schedule.every(interval_minutes).minutes.do(run)
   

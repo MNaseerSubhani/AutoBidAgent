@@ -42,6 +42,10 @@ services:
     restart: always
     env_file:
       - .env
+    ports:
+      - "8080:8080"
+    environment:
+      - DASHBOARD_PORT=8080
 ```
 
 ```bash
@@ -50,6 +54,8 @@ docker compose ps                    # running services
 docker compose logs -f autobidder    # follow container logs
 docker compose exec autobidder bash  # shell inside the container
 ```
+
+After the container starts, open the dashboard in your browser: **http://localhost:8080/dashboard.html** (same port as `DASHBOARD_PORT` / `ports` in compose). Set `DASHBOARD_PORT=0` to disable the built-in HTTP server.
 
 
 ## 2 Make Changes in the code
