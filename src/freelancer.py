@@ -161,7 +161,7 @@ class FreeLancer:
             'project_id': int(project_id),
             'bidder_id': my_user_id,
             'amount': amount,
-            'period': 2,
+            'period': 7,
             'milestone_percentage': 100,
             'description': proposal,
         }

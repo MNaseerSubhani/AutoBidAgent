@@ -56,27 +56,54 @@ def analysze_project(project, context):
 
 def generate_proposal(project, context):
 
-    prompt = f"""
-        Write a professional freelancer proposal.
+    # prompt = f"""
+    #     Write a professional freelancer proposal.
 
-        Project Description:
+    #     Project Description:
+    #     {project['title']}
+
+    #     Relevant experience:
+    #     {context}
+
+    #     Rules:
+    #     - under 150 words
+    #     - confident
+    #     - mention similar work
+    #     - begins with “Hi”
+    #     - The proposal should clearly include three bullet points labeled: “What I’ll deliver”, “Why choose me”, and “What’s next step” — with the next step being that I’ll complete the initial setups within three days.
+    #     - Do not include any external links
+    #     - It should be proposal, not proposal's placeholder
+    #     - Put my Name as Naseer if needed
+    #     - do not add * on point labels
+    #     - make it like human writen 
+    #     NOTE: The proposal should be direct , no sugatcoating. 
+    #     """
+
+    prompt = f"""
+        Write a high-conversion Freelancer proposal.
+
+        Project:
         {project['title']}
 
-        Relevant experience:
+        My experience:
         {context}
 
-        Rules:
-        - under 150 words
-        - confident
-        - mention similar work
-        - begins with “Hi”
-        - The proposal should clearly include three bullet points labeled: “What I’ll deliver”, “Why choose me”, and “What’s next step” — with the next step being that I’ll complete the initial setups within three days.
-        - Do not include any external links
-        - It should be proposal, not proposal's placeholder
-        - Put my Name as Naseer if needed
-        - do not add * on point labels
-        - make it like human writen 
-        NOTE: The proposal should be direct , no sugatcoating. 
+        Instructions:
+        - Max 120–140 words
+        - Start with "Hi"
+        - First 2 lines must show clear understanding of the client's problem (not a generic intro)
+        - Sound like an expert who has already built something similar
+        - Include 1–2 specific technical hints (tools, approach, or architecture)
+        - Mention similar work naturally (no vague claims)
+        - Keep tone direct, confident, and human (no fluff, no buzzwords)
+        - Avoid generic phrases like "I am an experienced developer"
+        - Do NOT use structured sections like "What I’ll deliver"
+        - End with 1 smart question that encourages a reply
+        - No external links
+        
+
+        Goal:
+        Make the client feel: "this person understands my problem and can solve it immediately"
         """
 
     return llm.invoke(prompt).content[0]['text']
