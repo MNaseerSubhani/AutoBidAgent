@@ -49,6 +49,7 @@ services:
 ```
 
 ```bash
+docker compose pull                   # for pullng the image
 docker compose up -d                 # run image 
 docker compose ps                    # running services
 docker compose logs -f autobidder    # follow container logs

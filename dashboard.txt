@@ -1,21 +1,23 @@
-AutoBidAgent Dashboard @ 2026-04-21T12:32:54Z
+AutoBidAgent Dashboard @ 2026-04-21T23:33:18Z
 
 Settings: auto_bid=True min_score=85 search_query='python'
 
-Total projects stored: 5
-Bid submit %: 20.0% (1/5 projects)
-Success %: 0.0% (0/5 projects)
-Failure events: 2
-Retry queue pending: 1 (errors: 1)
-Last attempt: 2026-04-21T12:32:53+00:00
+Total projects stored: 6
+Bid submit %: 33.3% (2/6 projects)
+Success %: 0.0% (0/6 projects)
+Failure events: 4
+Retry queue pending: 2 (errors: 2)
+Last attempt: 2026-04-21T23:33:17+00:00
 Last success: 
 
 Top countries (attempts):
   - US: 1
+  - CA: 1
 
 Top countries (success):
 
 Scanned projects (newest first, last 30):
+  - 2026-04-21 23:32:29  id=40388089  score=85  decision=YES  https://www.freelancer.com/projects/40388089  “AIIGr Automated Recon Engine – Packaging, Optimization & Client‑Ready Deployment”
   - 2026-04-21 12:26:33  id=40387451  score=—  decision=—  https://www.freelancer.com/projects/40387451  Crypto-Enabled Telegram Store Bot
   - 2026-04-21 11:06:59  id=40386458  score=—  decision=—  https://www.freelancer.com/projects/40386458  Technical Skills Course Tutor -- 2
   - 2026-04-21 11:06:55  id=40386501  score=35  decision=NO  https://www.freelancer.com/projects/40386501  Computer science test (45 minutes)
@@ -23,5 +25,7 @@ Scanned projects (newest first, last 30):
   - 2026-04-21 11:06:14  id=40387263  score=90  decision=YES  https://www.freelancer.com/projects/40387263  Sales Freelancer for ML & Python Projects
 
 Unsuccessful bids (recent):
+  - 2026-04-21T23:33:18+00:00  https://www.freelancer.com/projects/40387263  project_id=40387263  You have already bid on that project.
+  - 2026-04-21T23:32:55+00:00  https://www.freelancer.com/projects/40388089  project_id=40388089  You must have the required skills to bid on this project.
   - 2026-04-21T12:32:54+00:00  https://www.freelancer.com/projects/40387263  project_id=40387263  You have already bid on that project.
   - 2026-04-21T11:06:49+00:00  https://www.freelancer.com/projects/40387263  project_id=40387263  You have already bid on that project.
