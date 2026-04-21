@@ -53,6 +53,7 @@ docker compose up -d                 # run image
 docker compose ps                    # running services
 docker compose logs -f autobidder    # follow container logs
 docker compose exec autobidder bash  # shell inside the container
+docker compose down                  # for closing the docker
 ```
 
 After the container starts, open the dashboard in your browser: **http://localhost:8080/dashboard.html** (same port as `DASHBOARD_PORT` / `ports` in compose). Set `DASHBOARD_PORT=0` to disable the built-in HTTP server.

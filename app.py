@@ -1,5 +1,6 @@
 import functools
 import http.server
+import json
 import os
 import socketserver
 import threading
@@ -8,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 import schedule
 
 from configs.config import *
+from configs.runtime_settings import default_settings, load_settings, save_settings
 from src.freelancer import FreeLancer
 from src.database import *
 from src.rag import *
@@ -22,12 +24,59 @@ def _start_dashboard_http_server() -> None:
     if DASHBOARD_PORT <= 0:
         return
     root = os.path.dirname(os.path.abspath(DASHBOARD_HTML_PATH)) or "."
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+
+    class _Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=root, **kwargs)
+
+        def _send_json(self, status: int, payload: dict) -> None:
+            body = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path.rstrip("/") == "/api/settings":
+                self._send_json(200, load_settings())
+                return
+            return super().do_GET()
+
+        def do_POST(self):
+            if self.path.rstrip("/") != "/api/settings":
+                self.send_error(404)
+                return
+
+            try:
+                length = int(self.headers.get("Content-Length") or "0")
+            except Exception:
+                length = 0
+            raw = self.rfile.read(max(0, length)) if length else b""
+            try:
+                data = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                data = {}
+            if not isinstance(data, dict):
+                data = {}
+
+            # Allow "auto_bid" to arrive as string from <select>
+            if "auto_bid" in data and isinstance(data["auto_bid"], str):
+                data["auto_bid"] = data["auto_bid"].strip().lower() in {"1", "true", "yes", "y", "on"}
+
+            effective = save_settings(data)
+            self._send_json(200, effective)
+
+        def log_message(self, format, *args):
+            # Keep dashboard server quiet in the agent loop output.
+            return
+
     class _ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
         allow_reuse_address = True
 
     try:
-        httpd = _ReusableThreadingTCPServer(("0.0.0.0", DASHBOARD_PORT), handler)
+        httpd = _ReusableThreadingTCPServer(("0.0.0.0", DASHBOARD_PORT), _Handler)
     except OSError as e:
         print(f"Dashboard HTTP server could not bind 0.0.0.0:{DASHBOARD_PORT}: {e}")
         return
@@ -100,8 +149,12 @@ def _place_bid_and_record(project: dict, amount: int, proposal: str, decision: s
 
 def run():
     print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Agent cycle started...")
+    settings = load_settings()
+    auto_bid = bool(settings.get("auto_bid", default_settings()["auto_bid"]))
+    min_score = int(settings.get("min_score", default_settings()["min_score"]))
+    search_query = str(settings.get("search_query", default_settings()["search_query"]))
     try:
-        projects = freelancer.get_project() or []
+        projects = freelancer.get_project(query=search_query) or []
     except Exception as e:
         print("Project fetch failed:", e)
         projects = []
@@ -140,9 +193,9 @@ def run():
             continue
 
   
-        if not AUTO_BID:
+        if not auto_bid:
             continue
-        if decision != "YES" or score < MIN_SCORE:
+        if decision != "YES" or score < min_score:
             continue
 
         try:
@@ -164,7 +217,7 @@ def run():
         project = rp["project"]
         decision = rp["decision"] or "NO"
         score = int(rp.get("score") or 0)
-        if decision != "YES" or score < MIN_SCORE:
+        if decision != "YES" or score < min_score:
             continue
 
         try:
@@ -200,9 +253,9 @@ def run():
             print("Pending analysis failed (will retry later):", e)
             continue
 
-        if not AUTO_BID:
+        if not auto_bid:
             continue
-        if decision != "YES" or int(score) < MIN_SCORE:
+        if decision != "YES" or int(score) < min_score:
             continue
 
         try:
@@ -227,9 +280,14 @@ def start_scheduler(interval_minutes=30):
 
     schedule.every(interval_minutes).minutes.do(run)
   
+    settings = load_settings()
+    auto_bid = bool(settings.get("auto_bid", default_settings()["auto_bid"]))
+    min_score = int(settings.get("min_score", default_settings()["min_score"]))
+    search_query = str(settings.get("search_query", default_settings()["search_query"]))
     print(f"Freelancer Auto-Bidder Dashboard Mode Started")
     print(f"   Checking database every {interval_minutes} minutes")
-    print(f"   Auto Bid: {AUTO_BID} | Min Score: {MIN_SCORE}")
+    print(f"   Search query: {search_query!r}")
+    print(f"   Auto Bid: {auto_bid} | Min Score: {min_score}")
     print(f"   Results available in: {DASHBOARD_HTML_PATH} + {DASHBOARD_TXT_PATH}")
     print("-" * 85)
 

@@ -6,7 +6,7 @@ MIN_PRICE = 100   #in USD
 AUTO_BID = True  # keep False for safety
 MIN_SCORE = 85
 SEARCH_INTERVAL  = 30   #in minutes 
-ALLOWED_CONT = {'US', 'GB', 'DE', 'FR', 'SE', 'CH', 'NL', 'AE', 'SA', 'SG', 'UK'}
+ALLOWED_CONT = {'US', 'GB', 'DE', 'FR', 'SE', 'CH', 'NL', 'AU', 'SA', 'SG', 'UK', 'EU', 'CA'}
 
 # EXCLUDE_CONT = {'PK', 'IN', 'BD', 'PH', 'NG'}
 

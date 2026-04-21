@@ -30,9 +30,10 @@ class FreeLancer:
     def __init__(self, api_key):
         self.session = Session(oauth_token=api_key)
      
-    def get_project(self):
-
-        query = 'python computer vision deep learning'
+    def get_project(self, query: str = None):
+        query = (query or SEARCH_QUERY or "").strip()
+        if not query:
+            query = "python"
         search_filter = create_search_projects_filter(
             sort_field= 'time_updated',        # sort jobs by descending order            
             min_avg_price=MIN_PRICE,                 # only show jobs with in price of 100 USD
@@ -43,7 +44,7 @@ class FreeLancer:
         try:
             p = search_projects(
                 self.session,
-                query=SEARCH_QUERY,
+                query=query,
                 search_filter=search_filter,
                 limit=LIMIT,
             )
@@ -89,6 +90,7 @@ class FreeLancer:
             # Client info
             client_country = (curr.get('country') or '').upper().strip()
 
+        
             # Bid info
             bid_stats = proj.get('bid_stats') or {}
             bid_count = bid_stats.get('bid_count') or 0

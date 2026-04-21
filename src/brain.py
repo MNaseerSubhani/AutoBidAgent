@@ -57,54 +57,60 @@ def analysze_project(project, context):
 def generate_proposal(project, context):
 
     # prompt = f"""
-    #     Write a professional freelancer proposal.
+    #     Write a high-conversion Freelancer proposal.
 
-    #     Project Description:
+    #     Project:
     #     {project['title']}
 
-    #     Relevant experience:
+    #     My experience:
     #     {context}
 
-    #     Rules:
-    #     - under 150 words
-    #     - confident
-    #     - mention similar work
-    #     - begins with “Hi”
-    #     - The proposal should clearly include three bullet points labeled: “What I’ll deliver”, “Why choose me”, and “What’s next step” — with the next step being that I’ll complete the initial setups within three days.
-    #     - Do not include any external links
-    #     - It should be proposal, not proposal's placeholder
-    #     - Put my Name as Naseer if needed
-    #     - do not add * on point labels
-    #     - make it like human writen 
-    #     NOTE: The proposal should be direct , no sugatcoating. 
+    #     Instructions:
+    #     - Max 120–140 words
+    #     - Start with "Hi"
+    #     - First 2 lines must show clear understanding of the client's problem (not a generic intro)
+    #     - Sound like an expert who has already built something similar
+    #     - Include 1–2 specific technical hints (tools, approach, or architecture)
+    #     - Mention similar work naturally (no vague claims), precise to the project.
+    #     - Keep tone direct, confident, and human (no fluff, no buzzwords)
+    #     - Avoid generic phrases like "I am an experienced developer"
+    #     - Do NOT use structured sections like "What I’ll deliver"
+    #     - End with 1 smart question that encourages a reply
+    #     - No external links
+        
+
+    #     Goal:
+    #     Make the client feel: "this person understands my problem and can solve it immediately"
     #     """
 
     prompt = f"""
-        Write a high-conversion Freelancer proposal.
+    Write a highly personalized, high-conversion Freelancer proposal.
 
-        Project:
-        {project['title']}
+    Project:
+    {project['title']}
 
-        My experience:
-        {context}
+    Client description:
+    {project.get('description', '')}
 
-        Instructions:
-        - Max 120–140 words
-        - Start with "Hi"
-        - First 2 lines must show clear understanding of the client's problem (not a generic intro)
-        - Sound like an expert who has already built something similar
-        - Include 1–2 specific technical hints (tools, approach, or architecture)
-        - Mention similar work naturally (no vague claims)
-        - Keep tone direct, confident, and human (no fluff, no buzzwords)
-        - Avoid generic phrases like "I am an experienced developer"
-        - Do NOT use structured sections like "What I’ll deliver"
-        - End with 1 smart question that encourages a reply
-        - No external links
-        
+    My experience:
+    {context}
 
-        Goal:
-        Make the client feel: "this person understands my problem and can solve it immediately"
-        """
+    Instructions:
+    - 110–130 words max
+    - Start with "Hi"
+    - First 2 lines: restate the client's problem in your own words with specificity (mirror their terminology)
+    - Show you’ve solved a closely similar problem with a concrete example (mention tool, dataset, or pipeline detail)
+    - Include 1 precise technical approach (e.g., model choice, pipeline step, optimization trick)
+    - Include 1 proof signal (result, metric, or outcome if possible)
+    - Avoid generic claims or buzzwords completely
+    - Keep tone natural, confident, slightly conversational
+    - No bullet points or sections
+    - End with 1 sharp, relevant question that moves the project forward
+    - Make it feel tailored, not reusable
+
+    Goal:
+    Client thinks: "This person already understands my exact problem and can start immediately."
+    """
 
     return llm.invoke(prompt).content[0]['text']
 

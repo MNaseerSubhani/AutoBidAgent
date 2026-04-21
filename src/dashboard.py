@@ -1,9 +1,11 @@
+import json
 import html
 import os
 from datetime import datetime
 from typing import List, Optional, Tuple
 
 from configs.config import DASHBOARD_HTML_PATH, DASHBOARD_TXT_PATH
+from configs.runtime_settings import default_settings, load_settings
 from src.database import (
     get_country_breakdown,
     get_dashboard_summary,
@@ -96,6 +98,12 @@ def render_dashboard_files() -> None:
     bid_failures = get_recent_bid_failures(80)
     scanned = get_scanned_projects(30)
 
+    settings = load_settings()
+    settings_defaults = default_settings()
+    search_query = settings.get("search_query", settings_defaults["search_query"])
+    min_score = int(settings.get("min_score", settings_defaults["min_score"]))
+    auto_bid = bool(settings.get("auto_bid", settings_defaults["auto_bid"]))
+
     generated_at = summary.get("generated_at") or ""
     last_project_seen = summary.get("last_project_seen") or ""
 
@@ -138,6 +146,12 @@ def render_dashboard_files() -> None:
       .tbl td {{ padding: 8px 6px; border-bottom: 1px solid rgba(127,127,127,0.20); vertical-align: top; }}
       .tbl a {{ color: inherit; }}
       .footer {{ margin-top: 18px; color: #888; font-size: 12px; }}
+      .row {{ display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; margin-top: 10px; }}
+      .row label {{ color: #777; }}
+      input[type="text"], input[type="number"], select {{ width: 100%; padding: 10px 10px; border-radius: 10px; border: 1px solid rgba(127,127,127,0.35); background: rgba(127,127,127,0.06); color: inherit; }}
+      button {{ padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(127,127,127,0.35); background: rgba(127,127,127,0.12); color: inherit; cursor: pointer; }}
+      button:disabled {{ opacity: 0.6; cursor: not-allowed; }}
+      .pill {{ display: inline-block; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(127,127,127,0.35); font-size: 12px; }}
       @media (max-width: 900px) {{ .c3,.c4,.c6 {{ grid-column: span 12; }} }}
     </style>
   </head>
@@ -149,6 +163,110 @@ def render_dashboard_files() -> None:
       </div>
 
       <div class="grid">
+        <div class="card" style="grid-column: span 12;">
+          <div style="display:flex; gap:10px; align-items:baseline; flex-wrap:wrap;">
+            <div style="font-weight:700;">Settings</div>
+            <div class="muted">Defaults come from <code>configs/config.py</code>. Saved changes override them.</div>
+            <div id="settingsStatus" class="pill muted">Loading…</div>
+          </div>
+          <div class="row">
+            <label for="searchQuery">Search keywords</label>
+            <input id="searchQuery" type="text" spellcheck="false" value="{html.escape(str(search_query), quote=True)}" placeholder="{html.escape(str(settings_defaults['search_query']), quote=True)}"/>
+          </div>
+          <div class="row">
+            <label for="minScore">Min score (0–100)</label>
+            <input id="minScore" type="number" min="0" max="100" step="1" value="{int(min_score)}"/>
+          </div>
+          <div class="row">
+            <label for="autoBid">Auto bid</label>
+            <select id="autoBid">
+              <option value="true" {"selected" if auto_bid else ""}>true</option>
+              <option value="false" {"selected" if not auto_bid else ""}>false</option>
+            </select>
+          </div>
+          <div class="row" style="grid-template-columns: 170px 1fr;">
+            <div></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="saveSettings">Save</button>
+              <button id="resetSettings" type="button">Reset to defaults</button>
+              <div class="muted" style="align-self:center;">Takes effect next cycle (no restart needed).</div>
+            </div>
+          </div>
+          <script>
+            (function() {{
+              const status = document.getElementById('settingsStatus');
+              const btnSave = document.getElementById('saveSettings');
+              const btnReset = document.getElementById('resetSettings');
+              const elQuery = document.getElementById('searchQuery');
+              const elMin = document.getElementById('minScore');
+              const elAuto = document.getElementById('autoBid');
+
+              function setStatus(text, ok) {{
+                status.textContent = text;
+                status.className = 'pill ' + (ok ? '' : 'muted');
+              }}
+
+              async function load() {{
+                try {{
+                  const r = await fetch('/api/settings', {{ cache: 'no-store' }});
+                  if (!r.ok) throw new Error('HTTP ' + r.status);
+                  const data = await r.json();
+                  if (typeof data.search_query === 'string') elQuery.value = data.search_query;
+                  if (typeof data.min_score !== 'undefined') elMin.value = data.min_score;
+                  if (typeof data.auto_bid !== 'undefined') elAuto.value = String(data.auto_bid);
+                  setStatus('Loaded', true);
+                }} catch (e) {{
+                  setStatus('Open via dashboard server to edit', false);
+                }}
+              }}
+
+              async function save(payload) {{
+                btnSave.disabled = true;
+                btnReset.disabled = true;
+                setStatus('Saving…', true);
+                try {{
+                  const r = await fetch('/api/settings', {{
+                    method: 'POST',
+                    headers: {{ 'Content-Type': 'application/json' }},
+                    body: JSON.stringify(payload)
+                  }});
+                  if (!r.ok) throw new Error('HTTP ' + r.status);
+                  const data = await r.json();
+                  elQuery.value = data.search_query;
+                  elMin.value = data.min_score;
+                  elAuto.value = String(data.auto_bid);
+                  setStatus('Saved', true);
+                }} catch (e) {{
+                  setStatus('Save failed', false);
+                }} finally {{
+                  btnSave.disabled = false;
+                  btnReset.disabled = false;
+                }}
+              }}
+
+              btnSave.addEventListener('click', function(ev) {{
+                ev.preventDefault();
+                save({{
+                  search_query: elQuery.value,
+                  min_score: elMin.value,
+                  auto_bid: elAuto.value
+                }});
+              }});
+
+              btnReset.addEventListener('click', function(ev) {{
+                ev.preventDefault();
+                save({{
+                  search_query: {json.dumps(settings_defaults["search_query"])},
+                  min_score: {int(settings_defaults["min_score"])},
+                  auto_bid: {str(bool(settings_defaults["auto_bid"])).lower()}
+                }});
+              }});
+
+              load();
+            }})();
+          </script>
+        </div>
+
         <div class="card c3">
           <div class="muted">Total projects stored</div>
           <div style="font-size:22px; font-weight:700;">{int(total_projects)}</div>
@@ -225,6 +343,8 @@ def render_dashboard_files() -> None:
 
     txt_out = []
     txt_out.append(f"AutoBidAgent Dashboard @ {datetime.utcnow().isoformat(timespec='seconds')}Z")
+    txt_out.append("")
+    txt_out.append(f"Settings: auto_bid={auto_bid} min_score={min_score} search_query={search_query!r}")
     txt_out.append("")
     txt_out.append(f"Total projects stored: {total_projects}")
     txt_out.append(f"Bid submit %: {_pct(attempt_pct)} ({attempt_projects}/{total_projects} projects)")

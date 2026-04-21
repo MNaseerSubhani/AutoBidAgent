@@ -44,3 +44,5 @@
 [2026-04-03T19:20:57+00:00] project=40346574 attempt=success amount=225
 [2026-04-03T21:21:17+00:00] project=40346714 attempt=success amount=675
 [2026-04-03T23:21:34+00:00] project=40346823 attempt=success amount=675
+[2026-04-21T11:06:49+00:00] project=40387263 attempt=failure amount=1350 error=You have already bid on that project.
+[2026-04-21T12:32:54+00:00] project=40387263 attempt=failure amount=1350 error=You have already bid on that project.
