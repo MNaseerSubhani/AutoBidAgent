@@ -25,10 +25,18 @@ for text in all_texts:
 # 'models/embedding-001' is the standard free-tier embedding model
 embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-2-preview")
 
-db = FAISS.from_documents(
-    docs,
-    embeddings
-)
+
+
+texts = [d.page_content for d in docs]
+metadatas = [d.metadata for d in docs]
+
+# Some embedding backends occasionally return a single vector for a whole batch.
+# FAISS requires exactly one embedding per text, so we enforce that here.
+vectors = embeddings.embed_documents(texts)
+if len(vectors) != len(texts):
+    vectors = [embeddings.embed_query(t) for t in texts]
+
+db = FAISS.from_embeddings(list(zip(texts, vectors)), embeddings, metadatas=metadatas)
 # 6. Function to retrieve context
 def retrieve_context(query, k=1):
     results = db.similarity_search(query, k=k)

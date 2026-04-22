@@ -1,12 +1,12 @@
-AutoBidAgent Dashboard @ 2026-04-21T23:33:18Z
+AutoBidAgent Dashboard @ 2026-04-22T07:34:38Z
 
 Settings: auto_bid=True min_score=85 search_query='python'
 
-Total projects stored: 6
-Bid submit %: 33.3% (2/6 projects)
-Success %: 0.0% (0/6 projects)
+Total projects stored: 8
+Bid submit %: 25.0% (2/8 projects)
+Success %: 0.0% (0/8 projects)
 Failure events: 4
-Retry queue pending: 2 (errors: 2)
+Retry queue pending: 3 (errors: 3)
 Last attempt: 2026-04-21T23:33:17+00:00
 Last success: 
 
@@ -17,6 +17,8 @@ Top countries (attempts):
 Top countries (success):
 
 Scanned projects (newest first, last 30):
+  - 2026-04-22 07:31:51  id=40389347  score=85  decision=YES  https://www.freelancer.com/projects/40389347  Sales Freelancer for ML & Python Projects
+  - 2026-04-22 07:31:08  id=40389508  score=15  decision=NO  https://www.freelancer.com/projects/40389508  Senior Trading Bot Developer (IBKR Required) — Fix or Rebuild System into Reliable AI Trading Engine
   - 2026-04-21 23:32:29  id=40388089  score=85  decision=YES  https://www.freelancer.com/projects/40388089  “AIIGr Automated Recon Engine – Packaging, Optimization & Client‑Ready Deployment”
   - 2026-04-21 12:26:33  id=40387451  score=—  decision=—  https://www.freelancer.com/projects/40387451  Crypto-Enabled Telegram Store Bot
   - 2026-04-21 11:06:59  id=40386458  score=—  decision=—  https://www.freelancer.com/projects/40386458  Technical Skills Course Tutor -- 2
