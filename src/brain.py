@@ -104,9 +104,9 @@ def generate_proposal(project, context):
     - Include 1 proof signal (result, metric, or outcome if possible)
     - Avoid generic claims or buzzwords completely
     - Keep tone natural, confident, slightly conversational
-    - No bullet points or sections
     - End with 1 sharp, relevant question that moves the project forward
     - Make it feel tailored, not reusable
+    - Make it in section.
 
     Goal:
     Client thinks: "This person already understands my exact problem and can start immediately."
