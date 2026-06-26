@@ -13,14 +13,25 @@ RUNTIME_SETTINGS_PATH = os.environ.get(
 
 def default_settings() -> Dict[str, Any]:
     return {
+        "search_url": getattr(
+            default_config,
+            "SEARCH_URL",
+            "https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&projectLanguages=en",
+        ),
         "search_query": getattr(default_config, "SEARCH_QUERY", "python"),
         "min_score": int(getattr(default_config, "MIN_SCORE", 85)),
         "auto_bid": bool(getattr(default_config, "AUTO_BID", False)),
+        "bid_multiplier": float(getattr(default_config, "BID_MULTIPLIER", 0.9)),
     }
 
 
 def _coerce_and_validate(raw: Dict[str, Any]) -> Dict[str, Any]:
     out = default_settings()
+
+    if "search_url" in raw:
+        su = raw.get("search_url")
+        if isinstance(su, str):
+            out["search_url"] = su.strip()
 
     if "search_query" in raw:
         sq = raw.get("search_query")
@@ -44,7 +55,17 @@ def _coerce_and_validate(raw: Dict[str, Any]) -> Dict[str, Any]:
         elif isinstance(ab, (int, float)):
             out["auto_bid"] = bool(ab)
 
-    # Never allow empty query (Freelancer API can behave oddly)
+    if "bid_multiplier" in raw:
+        bm = raw.get("bid_multiplier")
+        try:
+            bm_f = float(bm)
+            out["bid_multiplier"] = max(0.01, min(1.0, bm_f))
+        except Exception:
+            pass
+
+    if not out["search_url"]:
+        out["search_url"] = default_settings()["search_url"]
+
     if not out["search_query"]:
         out["search_query"] = default_settings()["search_query"]
 

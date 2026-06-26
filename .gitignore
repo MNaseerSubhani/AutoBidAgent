@@ -5,3 +5,4 @@ database/
 src/__pycache__
 configs/__pycache__
 __pycache__
+.chrome-debug-profile/

@@ -152,9 +152,9 @@ def run():
     settings = load_settings()
     auto_bid = bool(settings.get("auto_bid", default_settings()["auto_bid"]))
     min_score = int(settings.get("min_score", default_settings()["min_score"]))
-    search_query = str(settings.get("search_query", default_settings()["search_query"]))
+    search_url = str(settings.get("search_url", default_settings()["search_url"]))
     try:
-        projects = freelancer.get_project(query=search_query) or []
+        projects = freelancer.get_project(search_url=search_url) or []
     except Exception as e:
         print("Project fetch failed:", e)
         projects = []
@@ -283,11 +283,12 @@ def start_scheduler(interval_minutes=30):
     settings = load_settings()
     auto_bid = bool(settings.get("auto_bid", default_settings()["auto_bid"]))
     min_score = int(settings.get("min_score", default_settings()["min_score"]))
-    search_query = str(settings.get("search_query", default_settings()["search_query"]))
+    search_url = str(settings.get("search_url", default_settings()["search_url"]))
     print(f"Freelancer Auto-Bidder Dashboard Mode Started")
     print(f"   Checking database every {interval_minutes} minutes")
-    print(f"   Search query: {search_query!r}")
-    print(f"   Auto Bid: {auto_bid} | Min Score: {min_score}")
+    print(f"   Search URL: {search_url!r}")
+    bid_multiplier = float(settings.get("bid_multiplier", default_settings()["bid_multiplier"]))
+    print(f"   Auto Bid: {auto_bid} | Min Score: {min_score} | Bid Multiplier: {bid_multiplier}")
     print(f"   Results available in: {DASHBOARD_HTML_PATH} + {DASHBOARD_TXT_PATH}")
     print("-" * 85)
 

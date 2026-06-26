@@ -1,0 +1,366 @@
+{
+  "url": "https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&projectLanguages=en",
+  "title": "(176) Browse Projects | Freelancer",
+  "hasAppSearchResults": true,
+  "selectors": {
+    "app-search-results": 1,
+    "app-search-results a[href*=\"/projects/\"]": 20,
+    ".JobSearchCard-item": 0,
+    ".JobSearchCard-primary": 0,
+    "fl-project-contest-card": 20,
+    "[class*=\"JobSearchCard\"]": 0,
+    "a[href*=\"/projects/\"]": 20,
+    "fl-project-search-item": 0,
+    "app-project-search-item": 0,
+    "[data-project-id]": 0,
+    "fl-project-card": 0,
+    "app-project-card": 0,
+    "fl-search-result": 0,
+    "a[href^=\"/projects/\"]": 20
+  },
+  "allProjectLinks": [
+    {
+      "href": "/projects/mobile-app-development/Intelligent-CCTV-with-Real-Time",
+      "text": "Intelligent CCTV with Real-Time Threat Detection  Budget  $30 \u2013 250 USD  52 bids"
+    },
+    {
+      "href": "/projects/robotics/Indoor-Outdoor-Engineering-Humanoid",
+      "text": "Indoor-Outdoor Engineering Humanoid Robot  Budget  \u00a318 \u2013 36 GBP per hour 22 bids"
+    },
+    {
+      "href": "/projects/ai-agents/Real-World-Agentic-Demos",
+      "text": "Real-World Agentic AI Demos  Budget  $20 \u2013 40 USD  70 bids  $47 USD  average bid"
+    },
+    {
+      "href": "/projects/api/Senior-Python-Senaite-LIMS-Integration",
+      "text": "Senior Python Senaite LIMS Integration -- 2  Budget  $750 \u2013 1,500 USD  Recruiter"
+    },
+    {
+      "href": "/projects/web-development/Web-Lip-Sync-Face-Swap",
+      "text": "Web Lip-Sync Face Swap App or web page  Budget  $10 \u2013 30 USD  40 bids  $28 USD  "
+    },
+    {
+      "href": "/projects/computer-vision/Virtual-Assistant-using-Voice-Gesture",
+      "text": "AI Virtual Assistant using Voice and Gesture Control -- 2  Budget  \u20b912,500 \u2013 37,"
+    },
+    {
+      "href": "/projects/machine-learning/Marketing-Stock-Analysis-Platform",
+      "text": "AI Marketing & Stock Analysis Platform  Budget  \u20b95,000,000+ INR  9 bids  \u20b95,457,"
+    },
+    {
+      "href": "/projects/machine-learning/Industrial-Video-Analytics",
+      "text": "Industrial AI Video Analytics Implementation  Budget  $250 \u2013 750 USD  48 bids  $"
+    },
+    {
+      "href": "/projects/computer-vision/Real-Time-Beverage-Stock-Tracking",
+      "text": "Real-Time Beverage Stock Tracking Development  Budget  $250 \u2013 750 USD  138 bids "
+    },
+    {
+      "href": "/projects/ai-development/Programming-Specialists-Needed",
+      "text": "AI Programming Specialists Needed  Budget  $10 \u2013 30 USD  43 bids  $52 USD  avera"
+    },
+    {
+      "href": "/projects/robotics/Senior-Robotics-Feasibility-Consultant",
+      "text": "Senior Robotics Feasibility Consultant  Budget  $250 \u2013 750 USD  45 bids  $509 US"
+    },
+    {
+      "href": "/projects/ai-consulting/Product-Strategy-Consulting-Support",
+      "text": "AI Product Strategy Consulting Support  Budget  $250 \u2013 750 USD  77 bids  $471 US"
+    },
+    {
+      "href": "/projects/numpy/Beginner-Interactive-Machine-Learning",
+      "text": "Beginner Interactive Machine Learning Curriculum  Budget  $250 \u2013 750 USD  131 bi"
+    },
+    {
+      "href": "/projects/YOLO-Bee-Wasp-Detection-fix",
+      "text": "YOLO Bee-Wasp Detection R&D  Budget  \u20ac30 \u2013 250 EUR  52 bids  \u20ac220 EUR  average b"
+    },
+    {
+      "href": "/projects/ai-image-editing/Web-Lip-Sync-Face-Swap",
+      "text": "Web Lip Sync Face Swap App  Budget  \u20ac30 \u2013 250 EUR  131 bids  \u20ac178 EUR  average b"
+    },
+    {
+      "href": "/projects/ai-agents/Real-World-Agentic-Demos-40530578",
+      "text": "Real-World Agentic AI Demos  Budget  \u20b912,500 \u2013 37,500 INR  37 bids  \u20b924,512 INR "
+    },
+    {
+      "href": "/projects/arduino/Build-Pan-Tilt-Face-Tracking",
+      "text": "Build a Pan-Tilt Face Tracking Robot (Phase 1 MVP - Python & ESP32-CAM)  Budget "
+    },
+    {
+      "href": "/projects/natural-language-processing/Multimodal-Speech-Analysis-Project",
+      "text": "Multimodal Speech Analysis Project  Budget  $30 \u2013 250 USD  43 bids  $144 USD  av"
+    },
+    {
+      "href": "/projects/data-analysis/Healthcare-Predictive-Data-Analysis",
+      "text": "Healthcare Predictive Data Analysis  Budget  \u20b912,500 \u2013 37,500 INR  61 bids  \u20b923,"
+    },
+    {
+      "href": "/projects/data-science/Task-Automation-Developer",
+      "text": "AI Task Automation Developer  Budget  \u20b912,500 \u2013 37,500 INR  78 bids  \u20b922,682 INR"
+    }
+  ],
+  "slugLinks": [
+    {
+      "href": "/navigation/browse",
+      "text": ""
+    },
+    {
+      "href": "/navigation/manage",
+      "text": ""
+    },
+    {
+      "href": "/groups/my-groups",
+      "text": "1"
+    },
+    {
+      "href": "/projects/mobile-app-development/Intelligent-CCTV-with-Real-Time",
+      "text": "Intelligent CCTV with Real-Time Threat Detection  Budget  $3"
+    },
+    {
+      "href": "/projects/robotics/Indoor-Outdoor-Engineering-Humanoid",
+      "text": "Indoor-Outdoor Engineering Humanoid Robot  Budget  \u00a318 \u2013 36 "
+    },
+    {
+      "href": "/projects/ai-agents/Real-World-Agentic-Demos",
+      "text": "Real-World Agentic AI Demos  Budget  $20 \u2013 40 USD  70 bids  "
+    },
+    {
+      "href": "/projects/api/Senior-Python-Senaite-LIMS-Integration",
+      "text": "Senior Python Senaite LIMS Integration -- 2  Budget  $750 \u2013 "
+    },
+    {
+      "href": "/projects/web-development/Web-Lip-Sync-Face-Swap",
+      "text": "Web Lip-Sync Face Swap App or web page  Budget  $10 \u2013 30 USD"
+    },
+    {
+      "href": "/projects/computer-vision/Virtual-Assistant-using-Voice-Gesture",
+      "text": "AI Virtual Assistant using Voice and Gesture Control -- 2  B"
+    },
+    {
+      "href": "/projects/machine-learning/Marketing-Stock-Analysis-Platform",
+      "text": "AI Marketing & Stock Analysis Platform  Budget  \u20b95,000,000+ "
+    },
+    {
+      "href": "/projects/machine-learning/Industrial-Video-Analytics",
+      "text": "Industrial AI Video Analytics Implementation  Budget  $250 \u2013"
+    },
+    {
+      "href": "/projects/computer-vision/Real-Time-Beverage-Stock-Tracking",
+      "text": "Real-Time Beverage Stock Tracking Development  Budget  $250 "
+    },
+    {
+      "href": "/projects/ai-development/Programming-Specialists-Needed",
+      "text": "AI Programming Specialists Needed  Budget  $10 \u2013 30 USD  43 "
+    },
+    {
+      "href": "/projects/robotics/Senior-Robotics-Feasibility-Consultant",
+      "text": "Senior Robotics Feasibility Consultant  Budget  $250 \u2013 750 U"
+    },
+    {
+      "href": "/projects/ai-consulting/Product-Strategy-Consulting-Support",
+      "text": "AI Product Strategy Consulting Support  Budget  $250 \u2013 750 U"
+    },
+    {
+      "href": "/projects/numpy/Beginner-Interactive-Machine-Learning",
+      "text": "Beginner Interactive Machine Learning Curriculum  Budget  $2"
+    },
+    {
+      "href": "/projects/YOLO-Bee-Wasp-Detection-fix",
+      "text": "YOLO Bee-Wasp Detection R&D  Budget  \u20ac30 \u2013 250 EUR  52 bids "
+    },
+    {
+      "href": "/projects/ai-image-editing/Web-Lip-Sync-Face-Swap",
+      "text": "Web Lip Sync Face Swap App  Budget  \u20ac30 \u2013 250 EUR  131 bids "
+    },
+    {
+      "href": "/projects/ai-agents/Real-World-Agentic-Demos-40530578",
+      "text": "Real-World Agentic AI Demos  Budget  \u20b912,500 \u2013 37,500 INR  3"
+    },
+    {
+      "href": "/projects/arduino/Build-Pan-Tilt-Face-Tracking",
+      "text": "Build a Pan-Tilt Face Tracking Robot (Phase 1 MVP - Python &"
+    },
+    {
+      "href": "/projects/natural-language-processing/Multimodal-Speech-Analysis-Project",
+      "text": "Multimodal Speech Analysis Project  Budget  $30 \u2013 250 USD  4"
+    },
+    {
+      "href": "/projects/data-analysis/Healthcare-Predictive-Data-Analysis",
+      "text": "Healthcare Predictive Data Analysis  Budget  \u20b912,500 \u2013 37,50"
+    },
+    {
+      "href": "/projects/data-science/Task-Automation-Developer",
+      "text": "AI Task Automation Developer  Budget  \u20b912,500 \u2013 37,500 INR  "
+    },
+    {
+      "href": "/messages/thread/377776922",
+      "text": "3 d Carlos C. @ccaballero1sd Yesterday  You:  One important "
+    },
+    {
+      "href": "/messages/thread/412092191",
+      "text": "11 d Zoe O. @FLZoe Yesterday  Hi there! I\u2019m Zoe, your Talent"
+    }
+  ],
+  "relevantClasses": [
+    "AdvancedSearch",
+    "AdvancedSearch-button",
+    "CardBody",
+    "CardContainer",
+    "CardHeader",
+    "CardHeaderInner",
+    "CardHeading",
+    "KeywordSearch",
+    "KeywordSearch-input",
+    "KeywordSearchContainer",
+    "MessagingThreads-actions-search",
+    "ProjectCard",
+    "ResultFlow",
+    "ResultFlow-pagination",
+    "ResultsContainer",
+    "SavedSearchButton",
+    "SavedSearchButton-filters",
+    "SearchBody",
+    "SearchContent",
+    "SearchContent-container",
+    "SearchHeader",
+    "SearchHeaderContainer",
+    "SearchInput",
+    "SearchInput-roundCorners",
+    "SearchProjectsContainer",
+    "SearchResultsHeader",
+    "SearchResultsHeader-details",
+    "SearchResultsHeader-title",
+    "SearchResultsSubHeader",
+    "SearchRoot",
+    "UrgentProject",
+    "UserCard",
+    "UserCard-details",
+    "ViewedProject"
+  ],
+  "customElements": [
+    "app-adora-tracking",
+    "app-download-prompt-freightlancer",
+    "app-footer",
+    "app-footer-freelancer",
+    "app-global-banner",
+    "app-logged-in-shell",
+    "app-messaging",
+    "app-messaging-chat",
+    "app-messaging-inbox-widget",
+    "app-messaging-inbox-widget-header",
+    "app-messaging-thread-list-ai-assistant-redesign",
+    "app-messaging-thread-list-item-name",
+    "app-messaging-thread-list-item-redesign",
+    "app-messaging-thread-list-item-subtitle-redesign",
+    "app-messaging-thread-list-redesign",
+    "app-messaging-threads-filters-redesign",
+    "app-messaging-threads-load-more",
+    "app-messaging-threads-redesign",
+    "app-messaging-threads-tabs",
+    "app-navigation",
+    "app-navigation-child",
+    "app-navigation-primary",
+    "app-project-bookmark-button",
+    "app-quotation-sharing-modal-button",
+    "app-root",
+    "app-search",
+    "app-search-checklist",
+    "app-search-checklist-filter",
+    "app-search-filters-projects",
+    "app-search-header",
+    "app-search-onboarding-banner",
+    "app-search-projects",
+    "app-search-results",
+    "app-search-results-pagination-label",
+    "app-search-results-projects",
+    "app-search-results-sorting-options",
+    "app-toast-alerts",
+    "app-toast-container",
+    "app-toast-notifications",
+    "app-tracking-consent-banner",
+    "app-user-card",
+    "app-verification-banner",
+    "app-videochat-window-wrapper",
+    "fl-anchor-scroll",
+    "fl-button",
+    "fl-call-alert",
+    "fl-callout",
+    "fl-callout-trigger",
+    "fl-card",
+    "fl-card-header-title",
+    "fl-checkbox",
+    "fl-col",
+    "fl-container",
+    "fl-core-web-vitals-tracking",
+    "fl-drawer",
+    "fl-dropdown-filter",
+    "fl-error-tracking",
+    "fl-file-download-alert",
+    "fl-grid",
+    "fl-highlight",
+    "fl-icon",
+    "fl-infinite-scroll",
+    "fl-input",
+    "fl-label",
+    "fl-language-switcher",
+    "fl-language-switcher-inline",
+    "fl-language-switcher-link",
+    "fl-link",
+    "fl-list",
+    "fl-list-item",
+    "fl-loading-avatar",
+    "fl-loading-template",
+    "fl-location",
+    "fl-location-input",
+    "fl-logo",
+    "fl-long-task-tracking",
+    "fl-memory-tracking",
+    "fl-modal",
+    "fl-navigation-performance-tracking",
+    "fl-network-banner",
+    "fl-notifications",
+    "fl-online-indicator",
+    "fl-page-view-tracking",
+    "fl-pagination",
+    "fl-picture",
+    "fl-project-contest-card",
+    "fl-project-contest-card-tags",
+    "fl-project-time-tracking",
+    "fl-pwa",
+    "fl-rating",
+    "fl-relative-time",
+    "fl-review-count",
+    "fl-router-navigation-timer",
+    "fl-scrollable-content",
+    "fl-search",
+    "fl-select",
+    "fl-seo",
+    "fl-social-buttons",
+    "fl-spinner",
+    "fl-sticky-footer",
+    "fl-sticky-footer-body",
+    "fl-sticky-footer-wrapper",
+    "fl-synthetic-performance-tracking",
+    "fl-tab-item",
+    "fl-tabs",
+    "fl-tag",
+    "fl-theme",
+    "fl-toast-alert-container",
+    "fl-toggle",
+    "fl-toggle-buttons",
+    "fl-tracking",
+    "fl-tracking-hotjar-user-attributes",
+    "fl-translation-usage-tracking",
+    "fl-unread-indicator",
+    "fl-update-native-alert",
+    "fl-upgrade-tag",
+    "fl-user-activity-status",
+    "fl-user-avatar",
+    "fl-username",
+    "fl-validation-error",
+    "fl-view-header",
+    "router-outlet"
+  ],
+  "appSearchResultsSnippet": "<fl-card _ngcontent-webapp-c643343016=\"\" flinfinitescrollcontainer=\"\" _nghost-webapp-c2998351953=\"\" data-disable-boxshadow=\"false\" data-level=\"primary\" data-border=\"none\" data-radius=\"mid\" class=\"MaxContent\"><div _ngcontent-webapp-c2998351953=\"\" class=\"CardContainer ng-star-inserted\" data-closeable=\"false\"><!----><div _ngcontent-webapp-c2998351953=\"\" class=\"CardHeader ng-star-inserted\" data-closeable=\"false\" data-size=\"mid\" data-expandable=\"false\"><div _ngcontent-webapp-c2998351953=\"\" class=\"CardHeaderInner ng-star-inserted\" data-size=\"mid\"><h2 _ngcontent-webapp-c2998351953=\"\" class=\"CardHeading text-body-20\"><fl-card-header-title _ngcontent-webapp-c643343016=\"\" class=\"SearchResultsHeader\"><!----><div _ngcontent-webapp-c643343016=\"\" class=\"SearchResultsHeader-details mb-xxsmall\"><div _ngcontent-webapp-c643343016=\"\" class=\"SearchResultsHeader-title tablet:mb-xsmall desktop:mb-none\"><!----><div _ngcontent-webapp-c643343016=\"\" class=\"SearchResultsHeader-title ng-star-inserted\"><h3 _ngcontent-webapp-c643343016=\"\" class=\"text-body-16 mr-xsmall\"> Top results </h3></div><!----><div _ngcontent-webapp-c643343016=\"\" class=\"SearchResultsSubHeader desktop:mr-small tablet:mr-small ng-star-inserted\"><app-search-results-pagination-label _ngcontent-webapp-c643343016=\"\"><p class=\"text-body-16 mr-xxsmall\"> 1-20 of 56 results </p></app-search-results-pagination-label></div><!----><!----><!----><div _ngcontent-webapp-c643343016=\"\" class=\"SavedAlertsToggle desktop_large:show ng-star-inserted\"><div _ngcontent-webapp-c643343016=\"\" mattooltip=\"Get notified when new projects match this kind of search.\" class=\"mat-mdc-tooltip-trigger SavedAlertsToggle-label\" aria-describedby=\"cdk-describedby-message-webapp-1-2\" cdk-describedby-host=\"webapp-1\"><fl-icon _ngcontent-webapp-c643343016=\"\" name=\"ui-bell-active\" class=\"mr-xxsmall\" _nghost-webapp-c1795890799=\"\" data-backdrop-radius=\"circle\" data-backdrop-style=\"solid\" data-backdrop-sizing=\"compact\" data-size=\"small\" data-disabled=\"false\" role=\"img\" data-use-icon-font=\"true\" data-fill-icon-font=\"true\"><span _ngcontent-webapp-c1795890799=\"\" class=\"IconFont ng-star-inserted\" data-color=\"foreground\" data-disabled=\"false\" data-drop-shadow=\"false\" data-name=\"ui-bell-active\" data-role=\"img\" data-size=\"small\" data-use-icon-font=\"true\" data-weight=\"normal\" aria-hidden=\"true\"></span><!----><!----></fl-icon><p _ngcontent-webapp-c643343016=\"\" class=\"mr-xxxsmall\"> Receive alerts for this search </p></div><!----><fl-toggle _ngcontent-webapp-c643343016=\"\" label=\"Search results header enable saved alerts\" _nghost-webapp-c939379915=\"\"><label _ngcontent-webapp-c939379915=\"\" class=\"ToggleLabel\" for=\"tndmxmptrmpjkwq\" aria-label=\"Search results header enable saved alerts\" data-size=\"small\" data-color=\"dark\"><span _ngcontent-webapp-c939379915=\"\" class=\"ToggleInner\"><input _ngcontent-webapp-c939379915=\"\" type=\"checkbox\" role=\"switch\" class=\"NativeElement ng-untouched ng-pristine ng-valid\" id=\"tndmxmptrmpjkwq\" name=\"tndmxmptrmpjkwq\" aria-checked=\"false\" "
+}

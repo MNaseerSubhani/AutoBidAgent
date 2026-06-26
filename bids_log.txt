@@ -48,3 +48,49 @@
 [2026-04-21T12:32:54+00:00] project=40387263 attempt=failure amount=1350 error=You have already bid on that project.
 [2026-04-21T23:32:55+00:00] project=40388089 attempt=failure amount=225 error=You must have the required skills to bid on this project.
 [2026-04-21T23:33:18+00:00] project=40387263 attempt=failure amount=1350 error=You have already bid on that project.
+[2026-06-23T10:18:43+00:00] project=40389347 attempt=failure amount=675 error=You have already bid on that project.
+[2026-06-23T10:18:46+00:00] project=40388089 attempt=failure amount=225 error=This project is currently not in an active state. You may not place, update, or retract your bid on this project.
+[2026-06-23T10:18:49+00:00] project=40387263 attempt=failure amount=1350 error=You have already bid on that project.
+[2026-06-25T17:28:52+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T17:31:37+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T18:01:52+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T18:01:59+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T18:33:44+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T18:33:52+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T19:05:35+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T19:05:41+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T19:37:27+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T19:37:41+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T20:09:25+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T20:09:32+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T20:41:22+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T20:41:26+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T21:13:13+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T21:13:17+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T21:45:06+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T21:45:19+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T22:16:56+00:00] project=40539331 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-25T22:17:00+00:00] project=40539998 attempt=failure amount=27 error=You have used all of your bids.
+[2026-06-26T03:53:44+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T03:53:50+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T04:24:13+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T04:24:26+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T04:56:10+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T04:56:14+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T05:28:01+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T05:28:04+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T05:59:54+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T05:59:57+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T06:31:45+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T06:31:48+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T07:03:46+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T07:03:50+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T07:32:23+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T07:32:27+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T07:47:27+00:00] project=40538944 attempt=failure amount=225 error=You have used all of your bids.
+[2026-06-26T08:47:53+00:00] project=40539042 attempt=failure amount=1350 error=You have used all of your bids.
+[2026-06-26T09:51:12+00:00] project=40541343 attempt=failure amount=0 error=Bid cannot be less than 2
+[2026-06-26T10:07:49+00:00] project=40541343 attempt=failure amount=0 error=Bid cannot be less than 2
+[2026-06-26T10:23:18+00:00] project=40541343 attempt=failure amount=0 error=Bid cannot be less than 2
+[2026-06-26T10:47:37+00:00] project=40541504 attempt=failure amount=675 error=You have used all of your bids.
+[2026-06-26T10:47:42+00:00] project=40541343 attempt=failure amount=2 error=Bids for this project can not be less than $50 AUD

@@ -5,6 +5,7 @@ openai
 Faiss-cpu
 python-dotenv
 requests
+playwright
 pypdf2
 faiss-cpu
 langchain-community

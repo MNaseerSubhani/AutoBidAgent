@@ -37,7 +37,7 @@
     <div class="wrap">
       <div class="header">
         <h1>AutoBidAgent Dashboard</h1>
-        <div class="sub">Generated: 2026-04-22T07:34:38+00:00 • Last project seen: 2026-04-22 07:31:51</div>
+        <div class="sub">Generated: 2026-06-26T10:47:42+00:00 • Last project seen: 2026-06-26 10:47:29</div>
       </div>
 
       <div class="grid">
@@ -48,12 +48,18 @@
             <div id="settingsStatus" class="pill muted">Loading…</div>
           </div>
           <div class="row">
-            <label for="searchQuery">Search keywords</label>
-            <input id="searchQuery" type="text" spellcheck="false" value="python" placeholder="python"/>
+            <label for="searchUrl">Freelancer search URL</label>
+            <input id="searchUrl" type="text" spellcheck="false" value="https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&amp;projectLanguages=en" placeholder="https://www.freelancer.com/search/projects?..."/>
+            <div class="muted" style="margin-top:6px;">Copy the URL from your logged-in Chrome search (skills/languages filters). Chrome must run with <code>--remote-debugging-port=9222</code>.</div>
           </div>
           <div class="row">
             <label for="minScore">Min score (0–100)</label>
             <input id="minScore" type="number" min="0" max="100" step="1" value="85"/>
+          </div>
+          <div class="row">
+            <label for="bidMultiplier">Bid multiplier (0.01–1.0)</label>
+            <input id="bidMultiplier" type="number" min="0.01" max="1" step="0.01" value="0.9"/>
+            <div class="muted" style="margin-top:6px;">Bid amount = project budget max × this value (e.g. 0.9 = 90%).</div>
           </div>
           <div class="row">
             <label for="autoBid">Auto bid</label>
@@ -75,8 +81,9 @@
               const status = document.getElementById('settingsStatus');
               const btnSave = document.getElementById('saveSettings');
               const btnReset = document.getElementById('resetSettings');
-              const elQuery = document.getElementById('searchQuery');
+              const elUrl = document.getElementById('searchUrl');
               const elMin = document.getElementById('minScore');
+              const elBidMult = document.getElementById('bidMultiplier');
               const elAuto = document.getElementById('autoBid');
 
               function setStatus(text, ok) {
@@ -89,8 +96,9 @@
                   const r = await fetch('/api/settings', { cache: 'no-store' });
                   if (!r.ok) throw new Error('HTTP ' + r.status);
                   const data = await r.json();
-                  if (typeof data.search_query === 'string') elQuery.value = data.search_query;
+                  if (typeof data.search_url === 'string') elUrl.value = data.search_url;
                   if (typeof data.min_score !== 'undefined') elMin.value = data.min_score;
+                  if (typeof data.bid_multiplier !== 'undefined') elBidMult.value = data.bid_multiplier;
                   if (typeof data.auto_bid !== 'undefined') elAuto.value = String(data.auto_bid);
                   setStatus('Loaded', true);
                 } catch (e) {
@@ -110,8 +118,9 @@
                   });
                   if (!r.ok) throw new Error('HTTP ' + r.status);
                   const data = await r.json();
-                  elQuery.value = data.search_query;
+                  elUrl.value = data.search_url;
                   elMin.value = data.min_score;
+                  elBidMult.value = data.bid_multiplier;
                   elAuto.value = String(data.auto_bid);
                   setStatus('Saved', true);
                 } catch (e) {
@@ -125,8 +134,9 @@
               btnSave.addEventListener('click', function(ev) {
                 ev.preventDefault();
                 save({
-                  search_query: elQuery.value,
+                  search_url: elUrl.value,
                   min_score: elMin.value,
+                  bid_multiplier: elBidMult.value,
                   auto_bid: elAuto.value
                 });
               });
@@ -134,8 +144,9 @@
               btnReset.addEventListener('click', function(ev) {
                 ev.preventDefault();
                 save({
-                  search_query: "python",
+                  search_url: "https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&projectLanguages=en",
                   min_score: 85,
+                  bid_multiplier: 0.9,
                   auto_bid: true
                 });
               });
@@ -147,12 +158,12 @@
 
         <div class="card c3">
           <div class="muted">Total projects stored</div>
-          <div style="font-size:22px; font-weight:700;">8</div>
+          <div style="font-size:22px; font-weight:700;">9</div>
         </div>
         <div class="card c3">
           <div class="muted">Bid submit % (attempted/total)</div>
-          <div style="font-size:22px; font-weight:700;">25.0%</div>
-          <div class="muted">2 projects attempted</div>
+          <div style="font-size:22px; font-weight:700;">66.7%</div>
+          <div class="muted">6 projects attempted</div>
         </div>
         <div class="card c3">
           <div class="muted">Success % (successful/total)</div>
@@ -161,23 +172,23 @@
         </div>
         <div class="card c3">
           <div class="muted">Bid failures (events)</div>
-          <div style="font-size:22px; font-weight:700;">4</div>
+          <div style="font-size:22px; font-weight:700;">43</div>
         </div>
 
         <div class="card c6">
           <div style="font-weight:700;">Retries queue</div>
           <div class="muted" style="margin-top:6px;">
-            Pending: <b>3</b> • With last error: <b>3</b>
+            Pending: <b>6</b> • With last error: <b>6</b>
           </div>
           <div class="muted" style="margin-top:10px;">
-            Last attempt: 2026-04-21T23:33:17+00:00<br/>
+            Last attempt: 2026-06-26T10:47:41+00:00<br/>
             Last success: 
           </div>
         </div>
 
         <div class="card c6">
           <div style="font-weight:700;">Top countries (by submitted bids)</div>
-          <table class='tbl'><tr><td>US</td><td class='num'>1</td></tr><tr><td>CA</td><td class='num'>1</td></tr></table>
+          <table class='tbl'><tr><td>US</td><td class='num'>3</td></tr><tr><td>EU</td><td class='num'>2</td></tr><tr><td>AU</td><td class='num'>1</td></tr></table>
         </div>
 
         <div class="card c6">
@@ -197,13 +208,13 @@
           <div class="muted" style="margin-top:6px; margin-bottom:10px;">
             Every project saved from search, with Freelancer URL, AI score, and YES/NO decision. Newest first (last 30). Score and decision show — until analysis completes.
           </div>
-          <table class='tbl'><thead><tr><th class='num'>First seen</th><th class='num'>ID</th><th>Project</th><th class='num'>Score</th><th>Decision</th></tr></thead><tbody><tr><td class='num' style='white-space:nowrap;'>2026-04-22 07:31:51</td><td class='num'>40389347</td><td><a href="https://www.freelancer.com/projects/40389347" target="_blank" rel="noopener noreferrer">Sales Freelancer for ML &amp; Python Projects</a></td><td class='num'>85</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-22 07:31:08</td><td class='num'>40389508</td><td><a href="https://www.freelancer.com/projects/40389508" target="_blank" rel="noopener noreferrer">Senior Trading Bot Developer (IBKR Required) — Fix or Rebuild System in…</a></td><td class='num'>15</td><td>NO</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21 23:32:29</td><td class='num'>40388089</td><td><a href="https://www.freelancer.com/projects/40388089" target="_blank" rel="noopener noreferrer">“AIIGr Automated Recon Engine – Packaging, Optimization &amp; Client‑Ready …</a></td><td class='num'>85</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21 12:26:33</td><td class='num'>40387451</td><td><a href="https://www.freelancer.com/projects/40387451" target="_blank" rel="noopener noreferrer">Crypto-Enabled Telegram Store Bot</a></td><td class='num'>—</td><td>—</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21 11:06:59</td><td class='num'>40386458</td><td><a href="https://www.freelancer.com/projects/40386458" target="_blank" rel="noopener noreferrer">Technical Skills Course Tutor -- 2</a></td><td class='num'>—</td><td>—</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21 11:06:55</td><td class='num'>40386501</td><td><a href="https://www.freelancer.com/projects/40386501" target="_blank" rel="noopener noreferrer">Computer science test (45 minutes)</a></td><td class='num'>35</td><td>NO</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21 11:06:49</td><td class='num'>40386919</td><td><a href="https://www.freelancer.com/projects/40386919" target="_blank" rel="noopener noreferrer">Cartoonish Blender Educational Animation</a></td><td class='num'>25</td><td>NO</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21 11:06:14</td><td class='num'>40387263</td><td><a href="https://www.freelancer.com/projects/40387263" target="_blank" rel="noopener noreferrer">Sales Freelancer for ML &amp; Python Projects</a></td><td class='num'>90</td><td>YES</td></tr></tbody></table>
+          <table class='tbl'><thead><tr><th class='num'>First seen</th><th class='num'>ID</th><th>Project</th><th class='num'>Score</th><th>Decision</th></tr></thead><tbody><tr><td class='num' style='white-space:nowrap;'>2026-06-26 10:47:29</td><td class='num'>40541504</td><td><a href="https://www.freelancer.com/projects/40541504" target="_blank" rel="noopener noreferrer">Custom Multi-Camera 3D Scanning Windows App (RecFusion SDK 2.2 &amp; RealSe…</a></td><td class='num'>85</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26 09:50:58</td><td class='num'>40541343</td><td><a href="https://www.freelancer.com/projects/40541343" target="_blank" rel="noopener noreferrer">Self-Learning Legal Content Improvement System</a></td><td class='num'>85</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26 07:31:54</td><td class='num'>40540805</td><td><a href="https://www.freelancer.com/projects/40540805" target="_blank" rel="noopener noreferrer">Professional AI Crypto Arbitrage Bot Development</a></td><td class='num'>35</td><td>NO</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26 03:53:44</td><td class='num'>40539042</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">AI Motion-Alert CCTV Software</a></td><td class='num'>92</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26 03:53:39</td><td class='num'>40538944</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">AI virtual machine (on local Server without GPU). Target: Financial Dat…</a></td><td class='num'>85</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26 03:53:37</td><td class='num'>40539674</td><td><a href="https://www.freelancer.com/projects/40539674" target="_blank" rel="noopener noreferrer">AI-Enhanced Prostate HDR Treatment Planning - 25/06/2026 10:38 EDT</a></td><td class='num'>75</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26 03:53:32</td><td class='num'>40540779</td><td><a href="https://www.freelancer.com/projects/40540779" target="_blank" rel="noopener noreferrer">Compounding AI Crypto Trading Bot</a></td><td class='num'>35</td><td>NO</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25 17:31:31</td><td class='num'>40539998</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">Assignment A3.1 - Predictive Modeling of House Prices</a></td><td class='num'>95</td><td>YES</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25 17:28:47</td><td class='num'>40539331</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">InsightFace Social Video Face Swap</a></td><td class='num'>95</td><td>YES</td></tr></tbody></table>
         </div>
 
         <div class="card" style="grid-column: span 12;">
           <div style="font-weight:700;">Unsuccessful bids (recent)</div>
           <div class="muted" style="margin-top:6px; margin-bottom:10px;">Project links and API error message. Newest first (up to 80 events).</div>
-          <table class='tbl'><thead><tr><th class='num'>When</th><th>Project</th><th>Reason</th></tr></thead><tbody><tr><td class='num' style='white-space:nowrap;'>2026-04-21T23:33:18+00:00</td><td><a href="https://www.freelancer.com/projects/40387263" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40387263</a></td><td>You have already bid on that project.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21T23:32:55+00:00</td><td><a href="https://www.freelancer.com/projects/40388089" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40388089</a></td><td>You must have the required skills to bid on this project.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21T12:32:54+00:00</td><td><a href="https://www.freelancer.com/projects/40387263" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40387263</a></td><td>You have already bid on that project.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-04-21T11:06:49+00:00</td><td><a href="https://www.freelancer.com/projects/40387263" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40387263</a></td><td>You have already bid on that project.</td></tr></tbody></table>
+          <table class='tbl'><thead><tr><th class='num'>When</th><th>Project</th><th>Reason</th></tr></thead><tbody><tr><td class='num' style='white-space:nowrap;'>2026-06-26T10:47:42+00:00</td><td><a href="https://www.freelancer.com/projects/40541343" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40541343</a></td><td>Bids for this project can not be less than $50 AUD</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T10:47:37+00:00</td><td><a href="https://www.freelancer.com/projects/40541504" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40541504</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T10:23:18+00:00</td><td><a href="https://www.freelancer.com/projects/40541343" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40541343</a></td><td>Bid cannot be less than 2</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T10:07:49+00:00</td><td><a href="https://www.freelancer.com/projects/40541343" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40541343</a></td><td>Bid cannot be less than 2</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T09:51:12+00:00</td><td><a href="https://www.freelancer.com/projects/40541343" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40541343</a></td><td>Bid cannot be less than 2</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T08:47:52+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T07:47:27+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T07:32:27+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T07:32:23+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T07:03:49+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T07:03:46+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T06:31:48+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T06:31:45+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T05:59:57+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T05:59:54+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T05:28:04+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T05:28:01+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T04:56:14+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T04:56:10+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T04:24:26+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T04:24:13+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T03:53:50+00:00</td><td><a href="https://www.freelancer.com/projects/40539042" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539042</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-26T03:53:44+00:00</td><td><a href="https://www.freelancer.com/projects/40538944" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40538944</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T22:17:00+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T22:16:56+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T21:45:19+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T21:45:06+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T21:13:17+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T21:13:13+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T20:41:26+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T20:41:22+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T20:09:32+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T20:09:25+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T19:37:41+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T19:37:27+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T19:05:41+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T19:05:35+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T18:33:52+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T18:33:44+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T18:01:59+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T18:01:52+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T17:31:37+00:00</td><td><a href="https://www.freelancer.com/projects/40539998" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539998</a></td><td>You have used all of your bids.</td></tr><tr><td class='num' style='white-space:nowrap;'>2026-06-25T17:28:52+00:00</td><td><a href="https://www.freelancer.com/projects/40539331" target="_blank" rel="noopener noreferrer">https://www.freelancer.com/projects/40539331</a></td><td>You have used all of your bids.</td></tr></tbody></table>
         </div>
       </div>
 

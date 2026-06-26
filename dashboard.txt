@@ -1,33 +1,74 @@
-AutoBidAgent Dashboard @ 2026-04-22T07:34:38Z
+AutoBidAgent Dashboard @ 2026-06-26T10:47:42Z
 
-Settings: auto_bid=True min_score=85 search_query='python'
+Settings: auto_bid=True min_score=85 bid_multiplier=0.9 search_url='https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&projectLanguages=en'
 
-Total projects stored: 8
-Bid submit %: 25.0% (2/8 projects)
-Success %: 0.0% (0/8 projects)
-Failure events: 4
-Retry queue pending: 3 (errors: 3)
-Last attempt: 2026-04-21T23:33:17+00:00
+Total projects stored: 9
+Bid submit %: 66.7% (6/9 projects)
+Success %: 0.0% (0/9 projects)
+Failure events: 43
+Retry queue pending: 6 (errors: 6)
+Last attempt: 2026-06-26T10:47:41+00:00
 Last success: 
 
 Top countries (attempts):
-  - US: 1
-  - CA: 1
+  - US: 3
+  - EU: 2
+  - AU: 1
 
 Top countries (success):
 
 Scanned projects (newest first, last 30):
-  - 2026-04-22 07:31:51  id=40389347  score=85  decision=YES  https://www.freelancer.com/projects/40389347  Sales Freelancer for ML & Python Projects
-  - 2026-04-22 07:31:08  id=40389508  score=15  decision=NO  https://www.freelancer.com/projects/40389508  Senior Trading Bot Developer (IBKR Required) — Fix or Rebuild System into Reliable AI Trading Engine
-  - 2026-04-21 23:32:29  id=40388089  score=85  decision=YES  https://www.freelancer.com/projects/40388089  “AIIGr Automated Recon Engine – Packaging, Optimization & Client‑Ready Deployment”
-  - 2026-04-21 12:26:33  id=40387451  score=—  decision=—  https://www.freelancer.com/projects/40387451  Crypto-Enabled Telegram Store Bot
-  - 2026-04-21 11:06:59  id=40386458  score=—  decision=—  https://www.freelancer.com/projects/40386458  Technical Skills Course Tutor -- 2
-  - 2026-04-21 11:06:55  id=40386501  score=35  decision=NO  https://www.freelancer.com/projects/40386501  Computer science test (45 minutes)
-  - 2026-04-21 11:06:49  id=40386919  score=25  decision=NO  https://www.freelancer.com/projects/40386919  Cartoonish Blender Educational Animation
-  - 2026-04-21 11:06:14  id=40387263  score=90  decision=YES  https://www.freelancer.com/projects/40387263  Sales Freelancer for ML & Python Projects
+  - 2026-06-26 10:47:29  id=40541504  score=85  decision=YES  https://www.freelancer.com/projects/40541504  Custom Multi-Camera 3D Scanning Windows App (RecFusion SDK 2.2 & RealSense)
+  - 2026-06-26 09:50:58  id=40541343  score=85  decision=YES  https://www.freelancer.com/projects/40541343  Self-Learning Legal Content Improvement System
+  - 2026-06-26 07:31:54  id=40540805  score=35  decision=NO  https://www.freelancer.com/projects/40540805  Professional AI Crypto Arbitrage Bot Development
+  - 2026-06-26 03:53:44  id=40539042  score=92  decision=YES  https://www.freelancer.com/projects/40539042  AI Motion-Alert CCTV Software
+  - 2026-06-26 03:53:39  id=40538944  score=85  decision=YES  https://www.freelancer.com/projects/40538944  AI virtual machine (on local Server without GPU). Target: Financial Data Analysis
+  - 2026-06-26 03:53:37  id=40539674  score=75  decision=YES  https://www.freelancer.com/projects/40539674  AI-Enhanced Prostate HDR Treatment Planning - 25/06/2026 10:38 EDT
+  - 2026-06-26 03:53:32  id=40540779  score=35  decision=NO  https://www.freelancer.com/projects/40540779  Compounding AI Crypto Trading Bot
+  - 2026-06-25 17:31:31  id=40539998  score=95  decision=YES  https://www.freelancer.com/projects/40539998  Assignment A3.1 - Predictive Modeling of House Prices
+  - 2026-06-25 17:28:47  id=40539331  score=95  decision=YES  https://www.freelancer.com/projects/40539331  InsightFace Social Video Face Swap
 
 Unsuccessful bids (recent):
-  - 2026-04-21T23:33:18+00:00  https://www.freelancer.com/projects/40387263  project_id=40387263  You have already bid on that project.
-  - 2026-04-21T23:32:55+00:00  https://www.freelancer.com/projects/40388089  project_id=40388089  You must have the required skills to bid on this project.
-  - 2026-04-21T12:32:54+00:00  https://www.freelancer.com/projects/40387263  project_id=40387263  You have already bid on that project.
-  - 2026-04-21T11:06:49+00:00  https://www.freelancer.com/projects/40387263  project_id=40387263  You have already bid on that project.
+  - 2026-06-26T10:47:42+00:00  https://www.freelancer.com/projects/40541343  project_id=40541343  Bids for this project can not be less than $50 AUD
+  - 2026-06-26T10:47:37+00:00  https://www.freelancer.com/projects/40541504  project_id=40541504  You have used all of your bids.
+  - 2026-06-26T10:23:18+00:00  https://www.freelancer.com/projects/40541343  project_id=40541343  Bid cannot be less than 2
+  - 2026-06-26T10:07:49+00:00  https://www.freelancer.com/projects/40541343  project_id=40541343  Bid cannot be less than 2
+  - 2026-06-26T09:51:12+00:00  https://www.freelancer.com/projects/40541343  project_id=40541343  Bid cannot be less than 2
+  - 2026-06-26T08:47:52+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T07:47:27+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T07:32:27+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T07:32:23+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T07:03:49+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T07:03:46+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T06:31:48+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T06:31:45+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T05:59:57+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T05:59:54+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T05:28:04+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T05:28:01+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T04:56:14+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T04:56:10+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T04:24:26+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T04:24:13+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-26T03:53:50+00:00  https://www.freelancer.com/projects/40539042  project_id=40539042  You have used all of your bids.
+  - 2026-06-26T03:53:44+00:00  https://www.freelancer.com/projects/40538944  project_id=40538944  You have used all of your bids.
+  - 2026-06-25T22:17:00+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T22:16:56+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T21:45:19+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T21:45:06+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T21:13:17+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T21:13:13+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T20:41:26+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T20:41:22+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T20:09:32+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T20:09:25+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T19:37:41+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T19:37:27+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T19:05:41+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T19:05:35+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T18:33:52+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T18:33:44+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T18:01:59+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T18:01:52+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.
+  - 2026-06-25T17:31:37+00:00  https://www.freelancer.com/projects/40539998  project_id=40539998  You have used all of your bids.
+  - 2026-06-25T17:28:52+00:00  https://www.freelancer.com/projects/40539331  project_id=40539331  You have used all of your bids.

@@ -100,9 +100,10 @@ def render_dashboard_files() -> None:
 
     settings = load_settings()
     settings_defaults = default_settings()
-    search_query = settings.get("search_query", settings_defaults["search_query"])
+    search_url = settings.get("search_url", settings_defaults["search_url"])
     min_score = int(settings.get("min_score", settings_defaults["min_score"]))
     auto_bid = bool(settings.get("auto_bid", settings_defaults["auto_bid"]))
+    bid_multiplier = float(settings.get("bid_multiplier", settings_defaults["bid_multiplier"]))
 
     generated_at = summary.get("generated_at") or ""
     last_project_seen = summary.get("last_project_seen") or ""
@@ -170,12 +171,18 @@ def render_dashboard_files() -> None:
             <div id="settingsStatus" class="pill muted">Loading…</div>
           </div>
           <div class="row">
-            <label for="searchQuery">Search keywords</label>
-            <input id="searchQuery" type="text" spellcheck="false" value="{html.escape(str(search_query), quote=True)}" placeholder="{html.escape(str(settings_defaults['search_query']), quote=True)}"/>
+            <label for="searchUrl">Freelancer search URL</label>
+            <input id="searchUrl" type="text" spellcheck="false" value="{html.escape(str(search_url), quote=True)}" placeholder="https://www.freelancer.com/search/projects?..."/>
+            <div class="muted" style="margin-top:6px;">Copy the URL from your logged-in Chrome search (skills/languages filters). Chrome must run with <code>--remote-debugging-port=9222</code>.</div>
           </div>
           <div class="row">
             <label for="minScore">Min score (0–100)</label>
             <input id="minScore" type="number" min="0" max="100" step="1" value="{int(min_score)}"/>
+          </div>
+          <div class="row">
+            <label for="bidMultiplier">Bid multiplier (0.01–1.0)</label>
+            <input id="bidMultiplier" type="number" min="0.01" max="1" step="0.01" value="{bid_multiplier}"/>
+            <div class="muted" style="margin-top:6px;">Bid amount = project budget max × this value (e.g. 0.9 = 90%).</div>
           </div>
           <div class="row">
             <label for="autoBid">Auto bid</label>
@@ -197,8 +204,9 @@ def render_dashboard_files() -> None:
               const status = document.getElementById('settingsStatus');
               const btnSave = document.getElementById('saveSettings');
               const btnReset = document.getElementById('resetSettings');
-              const elQuery = document.getElementById('searchQuery');
+              const elUrl = document.getElementById('searchUrl');
               const elMin = document.getElementById('minScore');
+              const elBidMult = document.getElementById('bidMultiplier');
               const elAuto = document.getElementById('autoBid');
 
               function setStatus(text, ok) {{
@@ -211,8 +219,9 @@ def render_dashboard_files() -> None:
                   const r = await fetch('/api/settings', {{ cache: 'no-store' }});
                   if (!r.ok) throw new Error('HTTP ' + r.status);
                   const data = await r.json();
-                  if (typeof data.search_query === 'string') elQuery.value = data.search_query;
+                  if (typeof data.search_url === 'string') elUrl.value = data.search_url;
                   if (typeof data.min_score !== 'undefined') elMin.value = data.min_score;
+                  if (typeof data.bid_multiplier !== 'undefined') elBidMult.value = data.bid_multiplier;
                   if (typeof data.auto_bid !== 'undefined') elAuto.value = String(data.auto_bid);
                   setStatus('Loaded', true);
                 }} catch (e) {{
@@ -232,8 +241,9 @@ def render_dashboard_files() -> None:
                   }});
                   if (!r.ok) throw new Error('HTTP ' + r.status);
                   const data = await r.json();
-                  elQuery.value = data.search_query;
+                  elUrl.value = data.search_url;
                   elMin.value = data.min_score;
+                  elBidMult.value = data.bid_multiplier;
                   elAuto.value = String(data.auto_bid);
                   setStatus('Saved', true);
                 }} catch (e) {{
@@ -247,8 +257,9 @@ def render_dashboard_files() -> None:
               btnSave.addEventListener('click', function(ev) {{
                 ev.preventDefault();
                 save({{
-                  search_query: elQuery.value,
+                  search_url: elUrl.value,
                   min_score: elMin.value,
+                  bid_multiplier: elBidMult.value,
                   auto_bid: elAuto.value
                 }});
               }});
@@ -256,8 +267,9 @@ def render_dashboard_files() -> None:
               btnReset.addEventListener('click', function(ev) {{
                 ev.preventDefault();
                 save({{
-                  search_query: {json.dumps(settings_defaults["search_query"])},
+                  search_url: {json.dumps(settings_defaults["search_url"])},
                   min_score: {int(settings_defaults["min_score"])},
+                  bid_multiplier: {float(settings_defaults["bid_multiplier"])},
                   auto_bid: {str(bool(settings_defaults["auto_bid"])).lower()}
                 }});
               }});
@@ -344,7 +356,7 @@ def render_dashboard_files() -> None:
     txt_out = []
     txt_out.append(f"AutoBidAgent Dashboard @ {datetime.utcnow().isoformat(timespec='seconds')}Z")
     txt_out.append("")
-    txt_out.append(f"Settings: auto_bid={auto_bid} min_score={min_score} search_query={search_query!r}")
+    txt_out.append(f"Settings: auto_bid={auto_bid} min_score={min_score} bid_multiplier={bid_multiplier} search_url={search_url!r}")
     txt_out.append("")
     txt_out.append(f"Total projects stored: {total_projects}")
     txt_out.append(f"Bid submit %: {_pct(attempt_pct)} ({attempt_projects}/{total_projects} projects)")

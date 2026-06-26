@@ -212,7 +212,7 @@ def get_unprocessed_projects(limit=20):
         WHERE processed = 0
         ORDER BY time_submitted DESC
         LIMIT ?
-    ''', (limit,))
+    ''', (limit,)).fetchall()
     conn.close()
 
     projects = []

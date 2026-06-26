@@ -18,3 +18,4 @@ def _require(name: str) -> str:
 FREELANCER_TOKEN = _require("FREELANCER_TOKEN")
 GEMINI_KEY = _require("GOOGLE_API_KEY")
 os.environ["GOOGLE_API_KEY"] = GEMINI_KEY
+
