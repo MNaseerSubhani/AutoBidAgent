@@ -13,3 +13,12 @@ venv
 # Local SQLite (created at runtime; do not bake host DB into the image)
 database/
 *.db
+
+
+.chrome-debug-profile
+.git
+.gitignore
+__pycache__
+*.pyc
+node_modules
+.env
