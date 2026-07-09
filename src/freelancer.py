@@ -72,6 +72,7 @@ class FreeLancer:
             title = proj.get("title") or ""
             
             
+            
             if not title.strip():
                 continue
 
@@ -116,6 +117,7 @@ class FreeLancer:
                 and is_active
                 and bid_count <= max_bids
             ):
+             
                 seo = proj.get("seo_url") or ""
                 url = seo if seo.startswith("http") else f"https://www.freelancer.com/projects/{project_id}"
                 filtered.append(

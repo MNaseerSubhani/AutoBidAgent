@@ -21,7 +21,24 @@ SEARCH_URL = os.environ.get(
     "SEARCH_URL",
     "https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&projectLanguages=en",
 )
-CHROME_CDP_URL = os.environ.get("CHROME_CDP_URL", "http://localhost:9222")
+def _default_chrome_cdp_url() -> str:
+    explicit = os.environ.get("CHROME_CDP_URL")
+    if explicit:
+        return explicit
+    # Inside Docker, localhost is the container — Chrome runs on the host.
+    if os.path.exists("/.dockerenv"):
+        return "http://host.docker.internal:9222"
+    return "http://localhost:9222"
+
+
+CHROME_CDP_URL = _default_chrome_cdp_url()
+AUTO_LAUNCH_CHROME = os.environ.get("AUTO_LAUNCH_CHROME", "true").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+    "on",
+}
+CHROME_LAUNCH_TIMEOUT_SEC = int(os.environ.get("CHROME_LAUNCH_TIMEOUT_SEC", "30"))
 BROWSER_SEARCH_TIMEOUT_MS = int(os.environ.get("BROWSER_SEARCH_TIMEOUT_MS", "60000"))
 LIMIT = 200
 

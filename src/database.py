@@ -206,25 +206,26 @@ def mark_processed(project_id, status=1):
 # ====================== GET UNPROCESSED ======================
 def get_unprocessed_projects(limit=20):
     conn = _connect()
-    rows = conn.execute('''
-        SELECT project_id, title, description, raw_data
-        FROM projects
-        WHERE processed = 0
-        ORDER BY time_submitted DESC
-        LIMIT ?
-    ''', (limit,)).fetchall()
-    conn.close()
+    try:
+        rows = conn.execute('''
+            SELECT project_id, title, description, raw_data
+            FROM projects
+            WHERE processed = 0
+            ORDER BY time_submitted DESC
+            LIMIT ?
+        ''', (limit,)).fetchall()
 
-    projects = []
-    for row in rows:
-        projects.append({
-            "id": row[0],
-            "title": row[1],
-            "description": row[2],
-            "data": json.loads(row[3])
-        })
-
-    return projects
+        projects = []
+        for row in rows:
+            projects.append({
+                "id": row[0],
+                "title": row[1],
+                "description": row[2],
+                "data": json.loads(row[3])
+            })
+        return projects
+    finally:
+        conn.close()
 
 
 # ====================== OPTIONAL: UPDATE DESCRIPTION ======================
@@ -326,7 +327,8 @@ def queue_retry(project_id: int, error: str, next_retry_at: Optional[str] = None
 
 def get_retry_projects(limit: int = 10, max_retries: int = 10) -> List[Dict[str, Any]]:
     conn = _connect()
-    rows = conn.execute(
+    try:
+        rows = conn.execute(
         """
         SELECT
             p.project_id,
@@ -348,23 +350,24 @@ def get_retry_projects(limit: int = 10, max_retries: int = 10) -> List[Dict[str,
         """,
         (_utcnow_iso(), max_retries, limit),
     ).fetchall()
-    conn.close()
-    out: List[Dict[str, Any]] = []
-    for r in rows:
-        out.append(
-            {
-                "project_id": int(r["project_id"]),
-                "project": json.loads(r["raw_data"]),
-                "description": r["description"],
-                "url": r["url"],
-                "client_country": r["client_country"],
-                "decision": r["decision"],
-                "score": r["score"],
-                "retry_count": r["retry_count"] or 0,
-                "last_error": r["last_error"],
-            }
-        )
-    return out
+        out: List[Dict[str, Any]] = []
+        for r in rows:
+            out.append(
+                {
+                    "project_id": int(r["project_id"]),
+                    "project": json.loads(r["raw_data"]),
+                    "description": r["description"],
+                    "url": r["url"],
+                    "client_country": r["client_country"],
+                    "decision": r["decision"],
+                    "score": r["score"],
+                    "retry_count": r["retry_count"] or 0,
+                    "last_error": r["last_error"],
+                }
+            )
+        return out
+    finally:
+        conn.close()
 
 
 # ====================== DASHBOARD QUERIES ======================
@@ -432,111 +435,117 @@ def get_dashboard_summary() -> Dict[str, Any]:
 
 def get_country_breakdown(limit: int = 15) -> Dict[str, List[Tuple[str, int]]]:
     conn = _connect()
-    attempted_rows = conn.execute(
-        """
-        SELECT p.client_country AS country, COUNT(DISTINCT e.project_id) AS n
-        FROM bid_events e
-        JOIN projects p ON p.project_id = e.project_id
-        WHERE e.event_type = 'attempt'
-        GROUP BY p.client_country
-        ORDER BY n DESC
-        LIMIT ?
-        """,
-        (limit,),
-    ).fetchall()
-    success_rows = conn.execute(
-        """
-        SELECT p.client_country AS country, COUNT(DISTINCT e.project_id) AS n
-        FROM bid_events e
-        JOIN projects p ON p.project_id = e.project_id
-        WHERE e.event_type = 'success'
-        GROUP BY p.client_country
-        ORDER BY n DESC
-        LIMIT ?
-        """,
-        (limit,),
-    ).fetchall()
-    conn.close()
+    try:
+        attempted_rows = conn.execute(
+            """
+            SELECT p.client_country AS country, COUNT(DISTINCT e.project_id) AS n
+            FROM bid_events e
+            JOIN projects p ON p.project_id = e.project_id
+            WHERE e.event_type = 'attempt'
+            GROUP BY p.client_country
+            ORDER BY n DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        success_rows = conn.execute(
+            """
+            SELECT p.client_country AS country, COUNT(DISTINCT e.project_id) AS n
+            FROM bid_events e
+            JOIN projects p ON p.project_id = e.project_id
+            WHERE e.event_type = 'success'
+            GROUP BY p.client_country
+            ORDER BY n DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
 
-    attempted = [(str(r["country"] or "??"), int(r["n"] or 0)) for r in attempted_rows]
-    success = [(str(r["country"] or "??"), int(r["n"] or 0)) for r in success_rows]
-    return {"attempted": attempted, "success": success}
+        attempted = [(str(r["country"] or "??"), int(r["n"] or 0)) for r in attempted_rows]
+        success = [(str(r["country"] or "??"), int(r["n"] or 0)) for r in success_rows]
+        return {"attempted": attempted, "success": success}
+    finally:
+        conn.close()
 
 
 def get_recent_bid_failures(limit: int = 50) -> List[Tuple[str, int, str, str]]:
     """Recent bid failure events: (created_at, project_id, url, error). Newest first."""
     conn = _connect()
-    rows = conn.execute(
-        """
-        SELECT
-            e.created_at AS created_at,
-            e.project_id AS project_id,
-            COALESCE(
-                NULLIF(TRIM(p.url), ''),
-                'https://www.freelancer.com/projects/' || CAST(e.project_id AS TEXT)
-            ) AS url,
-            COALESCE(e.error, '') AS error
-        FROM bid_events e
-        JOIN projects p ON p.project_id = e.project_id
-        WHERE e.event_type = 'failure'
-        ORDER BY e.created_at DESC
-        LIMIT ?
-        """,
-        (limit,),
-    ).fetchall()
-    conn.close()
-    out: List[Tuple[str, int, str, str]] = []
-    for r in rows:
-        out.append(
-            (
-                str(r["created_at"] or ""),
-                int(r["project_id"]),
-                str(r["url"] or ""),
-                str(r["error"] or ""),
+    try:
+        rows = conn.execute(
+            """
+            SELECT
+                e.created_at AS created_at,
+                e.project_id AS project_id,
+                COALESCE(
+                    NULLIF(TRIM(p.url), ''),
+                    'https://www.freelancer.com/projects/' || CAST(e.project_id AS TEXT)
+                ) AS url,
+                COALESCE(e.error, '') AS error
+            FROM bid_events e
+            JOIN projects p ON p.project_id = e.project_id
+            WHERE e.event_type = 'failure'
+            ORDER BY e.created_at DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        out: List[Tuple[str, int, str, str]] = []
+        for r in rows:
+            out.append(
+                (
+                    str(r["created_at"] or ""),
+                    int(r["project_id"]),
+                    str(r["url"] or ""),
+                    str(r["error"] or ""),
+                )
             )
-        )
-    return out
+        return out
+    finally:
+        conn.close()
 
 
 def get_scanned_projects(limit: int = 30) -> List[Tuple[int, str, str, Optional[int], Optional[str], str]]:
     """All stored projects (newest first): (project_id, url, title, score, decision, first_seen)."""
     conn = _connect()
-    rows = conn.execute(
-        """
-        SELECT
-            p.project_id AS project_id,
-            COALESCE(
-                NULLIF(TRIM(p.url), ''),
-                'https://www.freelancer.com/projects/' || CAST(p.project_id AS TEXT)
-            ) AS url,
-            COALESCE(NULLIF(TRIM(p.title), ''), '(no title)') AS title,
-            p.score AS score,
-            p.decision AS decision,
-            COALESCE(p.first_seen, '') AS first_seen
-        FROM projects p
-        ORDER BY p.first_seen DESC
-        LIMIT ?
-        """,
-        (limit,),
-    ).fetchall()
-    conn.close()
-    out: List[Tuple[int, str, str, Optional[int], Optional[str], str]] = []
-    for r in rows:
-        sid = r["score"]
-        score_val: Optional[int] = None if sid is None else int(sid)
-        dec = r["decision"]
-        decision_val: Optional[str] = None if dec is None or str(dec).strip() == "" else str(dec)
-        out.append(
-            (
-                int(r["project_id"]),
-                str(r["url"] or ""),
-                str(r["title"] or ""),
-                score_val,
-                decision_val,
-                str(r["first_seen"] or ""),
+    try:
+        rows = conn.execute(
+            """
+            SELECT
+                p.project_id AS project_id,
+                COALESCE(
+                    NULLIF(TRIM(p.url), ''),
+                    'https://www.freelancer.com/projects/' || CAST(p.project_id AS TEXT)
+                ) AS url,
+                COALESCE(NULLIF(TRIM(p.title), ''), '(no title)') AS title,
+                p.score AS score,
+                p.decision AS decision,
+                COALESCE(p.first_seen, '') AS first_seen
+            FROM projects p
+            ORDER BY p.first_seen DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        out: List[Tuple[int, str, str, Optional[int], Optional[str], str]] = []
+        for r in rows:
+            sid = r["score"]
+            score_val: Optional[int] = None if sid is None else int(sid)
+            dec = r["decision"]
+            decision_val: Optional[str] = None if dec is None or str(dec).strip() == "" else str(dec)
+            out.append(
+                (
+                    int(r["project_id"]),
+                    str(r["url"] or ""),
+                    str(r["title"] or ""),
+                    score_val,
+                    decision_val,
+                    str(r["first_seen"] or ""),
+                )
             )
-        )
-    return out
+        return out
+    finally:
+        conn.close()
 
 
 def set_agent_state(key: str, value: str) -> None:

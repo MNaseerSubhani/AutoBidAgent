@@ -98,7 +98,7 @@ def generate_proposal(project, context):
     Instructions:
     - 110–130 words max
     - Start with "Hi"
-    - First 2 lines: restate the client's problem in your own words with specificity (mirror their terminology)
+    - First 2 lines: tell the client that you understand their problem and you can solve it.
     - Show you’ve solved a closely similar problem with a concrete example (mention tool, dataset, or pipeline detail)
     - Include 1 precise technical approach (e.g., model choice, pipeline step, optimization trick)
     - Include 1 proof signal (result, metric, or outcome if possible)

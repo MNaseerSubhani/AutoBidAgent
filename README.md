@@ -57,6 +57,14 @@ docker compose exec autobidder bash  # shell inside the container
 docker compose down                  # for closing the docker
 ```
 
+**Chrome (required for project search):** The agent controls a logged-in Chrome on your PC — not inside the container. Before `docker compose up`:
+
+```powershell
+.\scripts\start-chrome-debug.ps1
+```
+
+Log in to Freelancer in that Chrome window. The container reaches it at `http://host.docker.internal:9222` (configured in `docker-compose.yml`). Verify on the host: http://localhost:9222/json/version should return JSON.
+
 After the container starts, open the dashboard in your browser: **http://localhost:8080/dashboard.html** (same port as `DASHBOARD_PORT` / `ports` in compose). Set `DASHBOARD_PORT=0` to disable the built-in HTTP server.
 
 

@@ -20,6 +20,9 @@ from urllib.parse import urljoin, urlparse
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
+from configs.config import AUTO_LAUNCH_CHROME, CHROME_LAUNCH_TIMEOUT_SEC
+from src.chrome_launcher import ensure_chrome_cdp
+
 
 def _iter_projects_from_json(data: Any) -> Iterable[Dict[str, Any]]:
     """Walk common Freelancer API response shapes and yield project dicts."""
@@ -399,20 +402,26 @@ def scrape_projects_from_chrome(
 
         except Exception as e:
             print("Capture error:", e)
+    if AUTO_LAUNCH_CHROME:
+        try:
+            ensure_chrome_cdp(cdp_url, timeout_sec=CHROME_LAUNCH_TIMEOUT_SEC)
+        except RuntimeError as e:
+            raise RuntimeError(str(e)) from e
+
     with sync_playwright() as p:
         try:
             browser = p.chromium.connect_over_cdp(cdp_url)
         except PlaywrightError as e:
+            hint = (
+                "Set AUTO_LAUNCH_CHROME=true (default) or run .\\scripts\\start-chrome-debug.ps1"
+                if AUTO_LAUNCH_CHROME
+                else "Start debug Chrome: .\\scripts\\start-chrome-debug.ps1"
+            )
             raise RuntimeError(
-                f"Could not connect to Chrome at {cdp_url} (port 9222 is not open).\n"
-                "This is NOT a Freelancer login check — the agent cannot reach Chrome at all.\n"
-                "Your normal Chrome window does not work; you need a separate debug Chrome.\n"
-                "1) Quit ALL Chrome (Task Manager → end every Google Chrome process).\n"
-                "2) Start debug Chrome only (from this project folder):\n"
-                '   & "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" '
-                '--remote-debugging-port=9222 --user-data-dir=".chrome-debug-profile"\n'
-                "3) Open Freelancer in that window (login is saved in .chrome-debug-profile).\n"
-                "4) Verify http://localhost:9222/json/version returns JSON, then run the agent."
+                f"Could not connect to Chrome at {cdp_url}.\n"
+                f"{hint}\n"
+                "Log in to Freelancer once in the debug Chrome window (.chrome-debug-profile).\n"
+                "Docker: host must run debug Chrome; container uses http://host.docker.internal:9222."
             ) from e
 
         context = browser.contexts[0] if browser.contexts else browser.new_context()

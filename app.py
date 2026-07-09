@@ -184,8 +184,8 @@ def run():
             p["description"] = desc
         
 
-        context = retrieve_context(p.get("description") or "")
         try:
+            context = retrieve_context(p.get("description") or "")
             decision, score = analysze_project(p, context)
             set_project_analysis(int(project_id), decision=decision, score=int(score))
         except Exception as e:
