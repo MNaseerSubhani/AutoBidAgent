@@ -1,6 +1,7 @@
 {
   "auto_bid": true,
-  "bid_multiplier": 0.9,
+  "bid_multiplier": 0.6,
   "min_score": 85,
+  "search_query": "python",
   "search_url": "https://www.freelancer.com/search/projects?projectSkills=292,1558,1601,2935&projectLanguages=en"
 }

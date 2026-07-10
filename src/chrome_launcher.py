@@ -7,19 +7,46 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional
 from urllib.error import URLError
 from urllib.parse import urlparse
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_PROFILE = _PROJECT_ROOT / ".chrome-debug-profile"
 
 
+def _cdp_host(cdp_url: str) -> str:
+    return (urlparse(cdp_url).hostname or "").lower()
+
+
+def _cdp_request_headers(cdp_url: str) -> Dict[str, str]:
+    # Chrome CDP only accepts Host: localhost, 127.0.0.1, or an IP — not host.docker.internal.
+    if _cdp_host(cdp_url) == "host.docker.internal":
+        return {"Host": "localhost"}
+    return {}
+
+
+def connect_chrome_over_cdp(playwright: Any, cdp_url: str, *, timeout_ms: float = 30000) -> Any:
+    """
+    Connect Playwright to Chrome via CDP.
+
+    Docker: Chrome accepts HTTP only with Host: localhost. Use connect_over_cdp
+    (not connect) with is_local=False so Playwright rewrites ws://localhost to the
+    host.docker.internal endpoint including port 9222.
+    """
+    kwargs: Dict[str, Any] = {"timeout": timeout_ms}
+    if _cdp_host(cdp_url) == "host.docker.internal":
+        kwargs["headers"] = {"Host": "localhost"}
+        kwargs["is_local"] = False
+    return playwright.chromium.connect_over_cdp(cdp_url, **kwargs)
+
+
 def _cdp_ready(cdp_url: str, timeout: float = 2.0) -> bool:
     version_url = f"{cdp_url.rstrip('/')}/json/version"
     try:
-        with urlopen(version_url, timeout=timeout) as resp:
+        req = Request(version_url, headers=_cdp_request_headers(cdp_url))
+        with urlopen(req, timeout=timeout) as resp:
             return resp.status == 200
     except (URLError, OSError, ValueError):
         return False

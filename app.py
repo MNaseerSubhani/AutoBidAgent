@@ -148,6 +148,7 @@ def _place_bid_and_record(project: dict, amount: int, proposal: str, decision: s
 
 
 def run():
+   
     print(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Agent cycle started...")
     settings = load_settings()
     auto_bid = bool(settings.get("auto_bid", default_settings()["auto_bid"]))

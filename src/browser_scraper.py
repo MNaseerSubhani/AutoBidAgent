@@ -21,7 +21,7 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 from configs.config import AUTO_LAUNCH_CHROME, CHROME_LAUNCH_TIMEOUT_SEC
-from src.chrome_launcher import ensure_chrome_cdp
+from src.chrome_launcher import connect_chrome_over_cdp, ensure_chrome_cdp
 
 
 def _iter_projects_from_json(data: Any) -> Iterable[Dict[str, Any]]:
@@ -410,7 +410,11 @@ def scrape_projects_from_chrome(
 
     with sync_playwright() as p:
         try:
-            browser = p.chromium.connect_over_cdp(cdp_url)
+            browser = connect_chrome_over_cdp(
+                p,
+                cdp_url,
+                timeout_ms=min(timeout_ms, 60000),
+            )
         except PlaywrightError as e:
             hint = (
                 "Set AUTO_LAUNCH_CHROME=true (default) or run .\\scripts\\start-chrome-debug.ps1"
@@ -419,6 +423,7 @@ def scrape_projects_from_chrome(
             )
             raise RuntimeError(
                 f"Could not connect to Chrome at {cdp_url}.\n"
+                f"Playwright: {e}\n"
                 f"{hint}\n"
                 "Log in to Freelancer once in the debug Chrome window (.chrome-debug-profile).\n"
                 "Docker: host must run debug Chrome; container uses http://host.docker.internal:9222."
