@@ -60,8 +60,8 @@ docker compose down                  # for closing the docker
 **Chrome (required for project search):** The agent controls a logged-in Chrome on your PC — not inside the container. Before `docker compose up`:
 
 ```powershell
-.\scripts\start-chrome-debug.ps1
-```
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\chrome-debug"   
+```  on Window
 
 Log in to Freelancer in that Chrome window. The container reaches it at `http://host.docker.internal:9222` (configured in `docker-compose.yml`). Verify on the host: http://localhost:9222/json/version should return JSON.
 
