@@ -11,6 +11,7 @@ from typing import Any, Dict, Optional
 from urllib.error import URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from urllib.parse import urlparse, urlunparse
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _DEFAULT_PROFILE = _PROJECT_ROOT / ".chrome-debug-profile"
@@ -27,20 +28,61 @@ def _cdp_request_headers(cdp_url: str) -> Dict[str, str]:
     return {}
 
 
+# def connect_chrome_over_cdp(playwright: Any, cdp_url: str, *, timeout_ms: float = 30000) -> Any:
+#     """
+#     Connect Playwright to Chrome via CDP.
+
+#     Docker: Chrome accepts HTTP only with Host: localhost. Use connect_over_cdp
+#     (not connect) with is_local=False so Playwright rewrites ws://localhost to the
+#     host.docker.internal endpoint including port 9222.
+#     """
+#     kwargs: Dict[str, Any] = {"timeout": timeout_ms}
+#     if _cdp_host(cdp_url) == "host.docker.internal":
+#         kwargs["headers"] = {"Host": "localhost"}
+#         kwargs["is_local"] = False
+#     return playwright.chromium.connect_over_cdp(cdp_url, **kwargs)
+
 def connect_chrome_over_cdp(playwright: Any, cdp_url: str, *, timeout_ms: float = 30000) -> Any:
-    """
-    Connect Playwright to Chrome via CDP.
+    import json
 
-    Docker: Chrome accepts HTTP only with Host: localhost. Use connect_over_cdp
-    (not connect) with is_local=False so Playwright rewrites ws://localhost to the
-    host.docker.internal endpoint including port 9222.
-    """
-    kwargs: Dict[str, Any] = {"timeout": timeout_ms}
-    if _cdp_host(cdp_url) == "host.docker.internal":
-        kwargs["headers"] = {"Host": "localhost"}
-        kwargs["is_local"] = False
-    return playwright.chromium.connect_over_cdp(cdp_url, **kwargs)
+    version_url = f"{cdp_url.rstrip('/')}/json/version"
 
+    req = Request(
+        version_url,
+        headers={"Host": "localhost"}
+    )
+
+    with urlopen(req, timeout=5) as resp:
+        data = json.loads(resp.read().decode())
+
+    ws_url = data["webSocketDebuggerUrl"]
+
+    print("CDP ORIGINAL:", ws_url)
+
+    
+
+    parsed = urlparse(ws_url)
+
+    ws_url = urlunparse((
+        parsed.scheme,
+        "host.docker.internal:9222",
+        parsed.path,
+        parsed.params,
+        parsed.query,
+        parsed.fragment,
+    ))
+
+    print("FINAL WS URL SENT TO PLAYWRIGHT:")
+    print(ws_url)
+    print("===============================")
+
+    return playwright.chromium.connect_over_cdp(
+        ws_url,
+        timeout=timeout_ms,
+        headers={
+            "Host": "localhost"
+        }
+    )
 
 def _cdp_ready(cdp_url: str, timeout: float = 2.0) -> bool:
     version_url = f"{cdp_url.rstrip('/')}/json/version"
@@ -109,9 +151,8 @@ def ensure_chrome_cdp(
 
     if not _is_local_cdp(cdp_url):
         raise RuntimeError(
-            f"Chrome CDP is not reachable at {cdp_url}.\n"
-            "Auto-launch only works for localhost. Start debug Chrome on the host:\n"
-            "  .\\scripts\\start-chrome-debug.ps1"
+            f"Chrome CDP is not reachable at {cdp_url}. "
+            "Start debug Chrome on the host machine."
         )
 
     chrome_path = _find_chrome_executable()
