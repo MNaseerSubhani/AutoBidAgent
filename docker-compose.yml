@@ -1,16 +1,12 @@
 services:
   autobidder:
-    build: .
-    image: naseer3969/autobidagent:v1
+    image: naseer3969/autobidagent:v0
     restart: always
     env_file:
       - .env
     ports:
-      # Dashboard: http://localhost:8080/dashboard.html
       - "8080:8080"
     environment:
       - DASHBOARD_PORT=8080
-      # Container localhost is not the host — reach debug Chrome on Windows/Mac via:
-      - CHROME_CDP_URL=http://host.docker.internal:9222
     extra_hosts:
       - "host.docker.internal:host-gateway"
